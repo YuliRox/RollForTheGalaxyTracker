@@ -96,7 +96,7 @@ public class GameStateServiceTests
         svc.SetPlayerCount(3);
 
         svc.SetPlayerName(0, "Alice");
-        svc.SetPlayerColor(0, "#ff0000");
+        svc.SetPlayerColor(0, "#f87171"); // valid palette colour (player 2 default)
         svc.AdjustScore(0, ScoreField.WorldVp, 7);
         svc.AdjustScore(0, ScoreField.VpChips, 4);
 
@@ -106,7 +106,7 @@ public class GameStateServiceTests
         // Assert
         var p0 = svc.Current.ActivePlayers[0];
         p0.Name.Should().Be("Alice");
-        p0.Color.Should().Be("#ff0000");
+        p0.Color.Should().Be("#f87171");
         p0.Scores.WorldVp.Should().Be(0);
         p0.Scores.VpChips.Should().Be(0);
         p0.Scores.TotalVp.Should().Be(0);
