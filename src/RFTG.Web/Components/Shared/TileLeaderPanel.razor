@@ -1,3 +1,4 @@
+@using System.Globalization
 @using RFTG.Web.State
 @inject IGameStateService GameStateService
 @implements IDisposable
@@ -13,7 +14,7 @@
     {
         <div class="tlp-number @ColorClass">@LeaderNames – @LeaderTiles Tiles</div>
         <div class="tlp-bar-track">
-            <div class="tlp-bar-fill @ColorClass" style="width: @(BarWidthPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+            <div class="tlp-bar-fill @ColorClass" style="width: @BarWidthCss"></div>
         </div>
     }
 </div>
@@ -38,6 +39,9 @@
 
     private double BarWidthPercent =>
         Math.Max(0, Math.Min(100, LeaderTiles / 15.0 * 100));
+
+    private string BarWidthCss =>
+        BarWidthPercent.ToString("0.##", CultureInfo.InvariantCulture) + "%";
 
     // Snapshot: (leaderTiles, leaderNames, colorClass) — only re-render when any changes.
     private (int LeaderTiles, string LeaderNames, string ColorClass)? _snapshot;

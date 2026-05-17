@@ -1,3 +1,4 @@
+@using System.Globalization
 @using RFTG.Web.State
 @inject IGameStateService GameStateService
 @implements IDisposable
@@ -7,7 +8,7 @@
     <div class="vpp-number @ColorClass" data-testid="vp-pool-remaining">@Remaining</div>
     <div class="vpp-sublabel">von @Total VP-Chips</div>
     <div class="vpp-bar-track">
-        <div class="vpp-bar-fill @ColorClass" style="width: @(BarWidthPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+        <div class="vpp-bar-fill @ColorClass" style="width: @BarWidthCss"></div>
     </div>
 </div>
 
@@ -25,6 +26,9 @@
 
     private double BarWidthPercent =>
         Total > 0 ? Math.Max(0, Math.Min(100, Fraction * 100)) : 0;
+
+    private string BarWidthCss =>
+        BarWidthPercent.ToString("0.##", CultureInfo.InvariantCulture) + "%";
 
     // Snapshot: (remaining, colorClass) — only re-render when either changes.
     private (int Remaining, string ColorClass)? _snapshot;
