@@ -2,6 +2,8 @@
 
 Visuelles Thema: dunkles Sci-Fi / Weltraum. Tiefes Dunkelblau als Hintergrund, cyan-blaue Leuchtakzente, monospaced Futurismus-Schriften.
 
+> CSS-Selektoren, Klassen- und Komponentennamen in diesem Dokument stammen aus der HTML-Referenzimplementierung und sind **Orientierung, keine Vorschrift**. Die Blazor-Implementierung kann abweichende Komponentennamen und Strukturen verwenden.
+
 ---
 
 ## Farben

@@ -48,7 +48,7 @@ Tile-Gesamt = Siedlungen-Anzahl + Entwicklungen-Anzahl  (max. 15)
 
 ### F-01 Spieleranzahl
 
-- Unterstützte Spieleranzahl: 3 bis 5.
+- Unterstützte Spieleranzahl: 2 bis 5.
 - Beim Erhöhen werden neue Spieler mit Standardwerten hinzugefügt.
 - Beim Verringern werden Spieler hinten abgeschnitten; ihre Daten bleiben erhalten und werden wiederhergestellt, wenn die Anzahl wieder erhöht wird.
 
@@ -124,8 +124,8 @@ Der Hinweis informiert darüber, dass die aktuelle Runde zu Ende gespielt wird, 
 - Namen, Farben und Spieleranzahl bleiben erhalten.
 - Erfordert eine Bestätigung, um versehentliches Zurücksetzen zu verhindern.
 
-### F-15 Zustandspersistenz
+### F-14 Zustand
 
-- Der vollständige Spielzustand (Spieleranzahl, Namen, Farben, alle Stände) wird automatisch nach jeder Änderung gespeichert.
-- Beim nächsten Öffnen der Seite wird der gespeicherte Zustand wiederhergestellt.
-- Ist kein gespeicherter Zustand vorhanden oder er ist beschädigt, startet die App mit 3 Spielern und Standardwerten.
+- Der Spielzustand wird serverseitig gehalten und ist sofort für alle verbundenen Clients sichtbar (kein Reload nötig).
+- Ein Neustart des Servers setzt den Zustand zurück — das ist bewusst akzeptiert.
+- Startzustand: 2 Spieler mit Standardnamen, Standardfarben und Ständen auf 0.

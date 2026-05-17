@@ -13,8 +13,9 @@
 ## State-Service
 - [ ] `IGameStateService` mit `OnStateChanged`-Event definieren
 - [ ] `InMemoryGameStateService` als Singleton-Implementierung anlegen
+- [ ] Thread-Safety für Mutationen sicherstellen (Lock oder Immutable-State-Pattern)
 - [ ] In `Program.cs` registrieren
-- [ ] Basis-Datenmodell: `GameState`, `Player`, `PlayerScores`
+- [ ] Basis-Datenmodell: `GameState`, `Player`, `PlayerScores` (in `RFTG.Web`; bei späterer API-Anbindung in eigenes Shared-Projekt extrahieren)
 
 ## Komponenten
 
@@ -35,7 +36,7 @@
 - [ ] Tile-Leader-Anzeige mit Warnstufen (F-11)
 
 ### Spieleranzahl (F-01)
-- [ ] Spieleranzahl-Umschalter (3/4/5) im Header
+- [ ] Spieleranzahl-Umschalter (2/3/4/5) im Header
 - [ ] Spieler werden beim Verringern nur ausgeblendet, Daten bleiben erhalten
 
 ### Spielende (F-12)
