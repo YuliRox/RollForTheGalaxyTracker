@@ -26,6 +26,10 @@
 - [x] Spielende-Trigger: leerer VP-Pool löst Spielende aus
 - [x] Kugelschiff: 4-Punkt-Flächen werden mit Faktor 2 gewertet
 
+## Stabilität
+
+- [ ] `WebFrontendRootReturnsOk` schlägt zuverlässig fehl, weil der Integrationstest einen eigenen AppHost in-process startet und dieser an den fixen LAN-Ports (5080/5443) hängenbleibt. Lösung: LAN-Endpoints nur registrieren, wenn nicht im Test-Kontext (`builder.ExecutionContext.IsRunMode` o.ä.), oder per Config-Schalter abschaltbar machen.
+
 ## UI-Tests (Playwright)
 
 > Tests authored; run with `npx playwright test` against a running Aspire AppHost (see tests/playwright/README.md). End-to-end runs are not automated in CI yet.
