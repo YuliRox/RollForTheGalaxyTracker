@@ -91,4 +91,4 @@
 
 ## AppHost
 
-- [ ] `apiservice` läuft im AppHost mit, hat aber außer `/` und `/health` keinen Inhalt. Bis API-Persistenz tatsächlich gebraucht wird, mit `.WithExplicitStart()` markieren oder kurz auskommentieren — spart Startzeit und einen dauerhaft gelben Resource-Status.
+- [x] `apiservice` läuft im AppHost mit, hat aber außer `/` und `/health` keinen Inhalt. Bis API-Persistenz tatsächlich gebraucht wird, mit `.WithExplicitStart()` markieren oder kurz auskommentieren — spart Startzeit und einen dauerhaft gelben Resource-Status.

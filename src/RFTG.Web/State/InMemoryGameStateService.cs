@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging;
+
 namespace RFTG.Web.State;
 
 /// <summary>
@@ -8,6 +10,12 @@ namespace RFTG.Web.State;
 public sealed class InMemoryGameStateService : IGameStateService
 {
     private readonly Lock _lock = new();
+    private readonly ILogger<InMemoryGameStateService> _logger;
+
+    public InMemoryGameStateService(ILogger<InMemoryGameStateService> logger)
+    {
+        _logger = logger;
+    }
 
     public GameState Current { get; } = new();
 
@@ -17,8 +25,12 @@ public sealed class InMemoryGameStateService : IGameStateService
 
     public void SetPlayerCount(int count)
     {
-        count = Math.Clamp(count, 2, 5);
-        lock (_lock) { Current.PlayerCount = count; }
+        if (count < 2 || count > 5)
+        {
+            _logger.LogWarning("SetPlayerCount: count {Count} is out of range (2–5); ignoring", count);
+            return;
+        }
+        lock (_lock) { Current.SetPlayerCount(count); }
         NotifyChanged();
     }
 
@@ -26,14 +38,23 @@ public sealed class InMemoryGameStateService : IGameStateService
 
     public void SetPlayerName(int index, string name)
     {
-        lock (_lock) { PlayerAt(index).Name = name; }
+        if (string.IsNullOrEmpty(name))
+        {
+            _logger.LogWarning("SetPlayerName: name is null or empty for player {Index}; ignoring", index);
+            return;
+        }
+        lock (_lock) { PlayerAt(index).SetName(name); }
         NotifyChanged();
     }
 
     public void SetPlayerColor(int index, string color)
     {
-        // Only accept colours from the fixed palette; ignore unknown values silently.
-        if (!PlayerPalette.Colors.Contains(color)) return;
+        // Only accept colours from the fixed palette; log warning and ignore unknown values.
+        if (!PlayerPalette.Colors.Contains(color))
+        {
+            _logger.LogWarning("SetPlayerColor: color '{Color}' is not part of the palette", color);
+            return;
+        }
 
         bool changed;
         lock (_lock)
@@ -49,10 +70,10 @@ public sealed class InMemoryGameStateService : IGameStateService
                 .FirstOrDefault(p => p.Index != index && p.Color == color);
 
             string previousColor = target.Color;
-            target.Color = color;
+            target.SetColor(color);
 
             if (otherHolder is not null)
-                otherHolder.Color = previousColor;
+                otherHolder.SetColor(previousColor);
 
             changed = true;
         }

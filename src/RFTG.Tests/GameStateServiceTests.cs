@@ -1,17 +1,37 @@
 using AwesomeAssertions;
+using Microsoft.Extensions.Logging;
 using RFTG.Web.State;
 
 namespace RFTG.Tests;
 
+// ---------------------------------------------------------------------------
+// Minimal test logger that captures log entries for assertions.
+// ---------------------------------------------------------------------------
+file sealed class CapturingLogger<T> : ILogger<T>
+{
+    public List<(LogLevel Level, string Message)> Entries { get; } = [];
+
+    public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+    public bool IsEnabled(LogLevel logLevel) => true;
+
+    public void Log<TState>(LogLevel logLevel, EventId eventId, TState state,
+        Exception? exception, Func<TState, Exception?, string> formatter)
+        => Entries.Add((logLevel, formatter(state, exception)));
+}
+
 public class GameStateServiceTests
 {
+    private static InMemoryGameStateService CreateService(
+        ILogger<InMemoryGameStateService>? logger = null)
+        => new(logger ?? new CapturingLogger<InMemoryGameStateService>());
+
     // ── 1. TotalVp calculation ────────────────────────────────────────────────
 
     [Fact]
     public void TotalVp_Calculation_SumsAllFieldsCorrectly()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         svc.AdjustScore(0, ScoreField.WorldVp,      5);
@@ -36,7 +56,7 @@ public class GameStateServiceTests
     public void Tiles_CanExceed15_NoHardCap()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         // Act — reach exactly 15
@@ -65,7 +85,7 @@ public class GameStateServiceTests
     public void Minimum_Clamps_BelowZero_ToZero()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         // Act
@@ -92,7 +112,7 @@ public class GameStateServiceTests
     public void Reset_ZerosScores_PreservesNamesColors()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3);
 
         svc.SetPlayerName(0, "Alice");
@@ -119,7 +139,7 @@ public class GameStateServiceTests
     public void SetPlayerCount_Increase_AddsDefaults()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         // Act
@@ -140,7 +160,7 @@ public class GameStateServiceTests
     public void SetPlayerCount_Decrease_PreservesHiddenData()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(5);
         svc.SetPlayerName(4, "Hidden");
         svc.AdjustScore(4, ScoreField.WorldVp, 9);
@@ -166,7 +186,7 @@ public class GameStateServiceTests
     public void OnStateChanged_FiresAfterMutation()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         int fireCount = 0;
@@ -185,7 +205,7 @@ public class GameStateServiceTests
     public void Leading_PlayerWithHighestVp_IsIdentified()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3);
 
         svc.AdjustScore(0, ScoreField.WorldVp, 10);
@@ -209,7 +229,7 @@ public class GameStateServiceTests
     public void Leading_TiedPlayers_AllShareMaxVp()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3);
 
         svc.AdjustScore(0, ScoreField.WorldVp, 8);
@@ -234,7 +254,7 @@ public class GameStateServiceTests
     public void Leading_NoLead_WhenAllVpZero()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3);
         // No scores adjusted — all VP remain at 0
 
@@ -257,7 +277,7 @@ public class GameStateServiceTests
     public void VpChipPool_Remaining_IsTotalMinusCollected()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3); // total = 3 × 15 = 45
 
         svc.AdjustScore(0, ScoreField.VpChips, 5);
@@ -286,7 +306,7 @@ public class GameStateServiceTests
             return "Normal";
         }
 
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3); // total = 45
 
         // Case A: 18 collected → remaining 27 → 60% → Normal
@@ -308,7 +328,7 @@ public class GameStateServiceTests
     public void TileLeader_PlayerWithMostTiles_IsIdentified()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3);
 
         for (int i = 0; i < 6; i++) svc.AdjustScore(0, ScoreField.WorldCount, 1);
@@ -333,7 +353,7 @@ public class GameStateServiceTests
     public void TileLeader_Tied_AllLeadersReturned()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(3);
 
         for (int i = 0; i < 5; i++) svc.AdjustScore(0, ScoreField.WorldCount, 1); // p0: 5
@@ -377,7 +397,7 @@ public class GameStateServiceTests
     public void EndOfGame_Triggers_WhenAnyPlayerReaches15Tiles()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         // Act
@@ -395,7 +415,7 @@ public class GameStateServiceTests
     public void EndOfGame_Triggers_WhenVpChipPoolEmpty()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2); // total = 2 × 15 = 30
 
         // Act — drain pool across two players (15 + 15 = 30)
@@ -413,7 +433,7 @@ public class GameStateServiceTests
     public void SetPlayerColor_TakingAnotherPlayersColor_SwapsThem()
     {
         // Arrange — use 5 active players so all slots are live
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(5);
 
         // Default: player 0 = "#22d3ee", player 1 = "#f87171"
@@ -440,7 +460,7 @@ public class GameStateServiceTests
     public void SetPlayerColor_SameColor_DoesNothing()
     {
         // Arrange
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
 
         string original = svc.Current.ActivePlayers[0].Color;
@@ -462,7 +482,7 @@ public class GameStateServiceTests
     public void Kugelschiff_4PtFlachen_AreWorthDoubleVp()
     {
         // Arrange — baseline player with no Settler tiles
-        var svc = new InMemoryGameStateService();
+        var svc = CreateService();
         svc.SetPlayerCount(2);
         int baselineVp = svc.Current.ActivePlayers[0].Scores.TotalVp;
 
@@ -481,5 +501,32 @@ public class GameStateServiceTests
         // Assert B — 3 more VP than baseline; ratio 4Pt:2Pt = 2:1
         (vpWith2Pt - baselineVp).Should().Be(3);
         (vpWith4Pt - baselineVp).Should().Be((vpWith2Pt - baselineVp) * 2);
+    }
+
+    // ── 20. SetPlayerColor: invalid colour logs exactly one warning ──────────
+
+    [Fact]
+    public void SetPlayerColor_InvalidColor_LogsWarning()
+    {
+        // Arrange
+        var logger = new CapturingLogger<InMemoryGameStateService>();
+        var svc = CreateService(logger);
+        svc.SetPlayerCount(2);
+
+        const string badColor = "#badc0l0r";
+
+        // Act
+        svc.SetPlayerColor(0, badColor);
+
+        // Assert — exactly one warning entry mentioning the bad colour
+        var warnings = logger.Entries
+            .Where(e => e.Level == LogLevel.Warning)
+            .ToList();
+
+        warnings.Should().HaveCount(1);
+        warnings[0].Message.Should().Contain(badColor);
+
+        // State must be unchanged
+        svc.Current.ActivePlayers[0].Color.Should().NotBe(badColor);
     }
 }

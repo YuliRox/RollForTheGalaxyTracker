@@ -61,8 +61,8 @@ public sealed class PlayerScores
 public sealed class Player
 {
     public int Index { get; init; }
-    public string Name { get; set; }
-    public string Color { get; set; }
+    public string Name { get; private set; }
+    public string Color { get; private set; }
     public PlayerScores Scores { get; } = new();
 
     public Player(int index)
@@ -74,6 +74,12 @@ public sealed class Player
 
     /// <summary>Default colour palette — mirrors <see cref="PlayerPalette.Colors"/>.</summary>
     public static readonly IReadOnlyList<string> DefaultColors = PlayerPalette.Colors;
+
+    /// <summary>Internal mutator — only <see cref="InMemoryGameStateService"/> should call this.</summary>
+    internal void SetName(string name) => Name = name;
+
+    /// <summary>Internal mutator — only <see cref="InMemoryGameStateService"/> should call this.</summary>
+    internal void SetColor(string color) => Color = color;
 }
 
 /// <summary>
@@ -90,7 +96,10 @@ public sealed class GameState
         PlayerCount = 2;
     }
 
-    public int PlayerCount { get; set; }
+    public int PlayerCount { get; private set; }
+
+    /// <summary>Internal mutator — only <see cref="InMemoryGameStateService"/> should call this.</summary>
+    internal void SetPlayerCount(int count) => PlayerCount = count;
 
     /// <summary>
     /// The currently visible players (indices 0 .. PlayerCount-1).
