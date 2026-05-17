@@ -67,9 +67,9 @@
 - [x] Kein Bearbeitungsmodus — rein lesend, keine Counter oder Eingabefelder
 - [x] Optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in Tischmitte)
 - [x] Aktualisiert sich live über denselben `IGameStateService` wie die Hauptansicht
-- [ ] Layout für vertikalen Screen optimieren (Portrait-Orientierung, einspaltig, große Schrift)
-- [ ] Link zur `/display`-Seite in der Hauptnavigation ergänzen
-- [ ] VP-Pool und Tile-Leader oben nebeneinander, Spielerliste sortiert darunter
+- [x] Layout für vertikalen Screen optimieren (Portrait-Orientierung, einspaltig, große Schrift)
+- [x] Link zur `/display`-Seite in der Hauptnavigation ergänzen
+- [x] VP-Pool und Tile-Leader oben nebeneinander, Spielerliste sortiert darunter
 
 ## Bugfixes
 

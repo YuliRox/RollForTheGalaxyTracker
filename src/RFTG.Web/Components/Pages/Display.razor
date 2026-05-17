@@ -16,12 +16,21 @@
 
     @{
         var gs = State.Current;
-        var players = gs.ActivePlayers;
+        var activePlayers = gs.ActivePlayers;
+        var players = activePlayers
+            .OrderByDescending(p => p.Scores.TotalVp)
+            .ThenBy(p => p.Index)
+            .ToList();
         var count = players.Count;
         int maxVp = players.Count > 0 ? players.Max(p => p.Scores.TotalVp) : 0;
     }
 
-    <div class="display-players" style="--player-count: @count">
+    <div class="display-top-panels">
+        <VpPoolPanel />
+        <TileLeaderPanel />
+    </div>
+
+    <div class="display-players">
         @foreach (var player in players)
         {
             var scores = player.Scores;
@@ -31,33 +40,31 @@
 
             <div class="display-card @(leading ? "leading" : "")" style="--accent: @player.Color">
                 <div class="display-lead-badge">★ FÜHRT</div>
-                <div class="display-player-name">@player.Name</div>
-                <div class="display-total-vp">@scores.TotalVp</div>
-                <div class="display-vp-label">Gesamt-VP</div>
-
-                <div class="display-bar-row">
-                    <div class="display-bar-count">@tc / 15</div>
-                    <div class="bar-track">
-                        @for (int i = 0; i < 15; i++)
-                        {
-                            string cls;
-                            if (i >= tc)
-                                cls = "bar-seg";
-                            else if (tc == 15 && i == 14)
-                                cls = "bar-seg max";
-                            else
-                                cls = "bar-seg " + (i < wc ? "w" : "d");
-                            <div class="@cls"></div>
-                        }
+                <div class="display-card-left">
+                    <div class="display-player-name">@player.Name</div>
+                    <div class="display-bar-row">
+                        <div class="display-bar-count">@tc / 15</div>
+                        <div class="bar-track">
+                            @for (int i = 0; i < 15; i++)
+                            {
+                                string cls;
+                                if (i >= tc)
+                                    cls = "bar-seg";
+                                else if (tc >= 15 && i == 14)
+                                    cls = "bar-seg max";
+                                else
+                                    cls = "bar-seg " + (i < wc ? "w" : "d");
+                                <div class="@cls"></div>
+                            }
+                        </div>
                     </div>
+                </div>
+                <div class="display-card-right">
+                    <div class="display-total-vp">@scores.TotalVp</div>
+                    <div class="display-vp-label">Gesamt-VP</div>
                 </div>
             </div>
         }
-    </div>
-
-    <div class="display-bottom-panels">
-        <VpPoolPanel />
-        <TileLeaderPanel />
     </div>
 </div>
 

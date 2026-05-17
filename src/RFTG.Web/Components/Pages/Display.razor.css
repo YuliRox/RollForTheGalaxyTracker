@@ -1,6 +1,6 @@
 /* ── Wrapper ────────────────────────────────────────────────── */
 .display-wrapper {
-    max-width: 1400px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 0 1rem 2rem;
     position: relative;
@@ -32,42 +32,65 @@
     font-size: 0.7rem;
 }
 
-/* ── Players grid ───────────────────────────────────────────── */
-.display-players {
+/* ── Top summary panels (above player list) ─────────────────── */
+.display-top-panels {
     display: grid;
-    grid-template-columns: repeat(var(--player-count, 2), 1fr);
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 480px) {
+    .display-top-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Slightly larger labels/numbers in top panels */
+.display-top-panels :deep(.vpp-label),
+.display-top-panels :deep(.tlp-label) {
+    font-size: 0.75rem;
+}
+
+.display-top-panels :deep(.vpp-count),
+.display-top-panels :deep(.tlp-count) {
+    font-size: 1.5rem;
+}
+
+/* ── Players — portrait default: single-column vertical stack ── */
+.display-players {
+    display: flex;
+    flex-direction: column;
     gap: 14px;
     margin-bottom: 1.5rem;
 }
 
-@media (max-width: 860px) {
+/* Wide landscape: 2-column grid */
+@media (orientation: landscape) and (min-width: 900px) {
     .display-players {
-        grid-template-columns: repeat(2, 1fr) !important;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 480px) {
-    .display-players {
-        grid-template-columns: 1fr !important;
-    }
-}
-
-/* ── Display card ───────────────────────────────────────────── */
+/* ── Display card — row layout: left (name + bar) | right (VP) ─ */
 .display-card {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 20px 16px 18px;
+    padding: 20px 20px 18px;
     position: relative;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 6px;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
     transition: box-shadow 0.3s;
 }
 
-/* Top accent line using accent color */
+/* Top accent line */
 .display-card::before {
     content: '';
     position: absolute;
@@ -82,6 +105,24 @@
 
 .display-card.leading {
     box-shadow: 0 0 18px rgba(255, 232, 124, 0.15);
+}
+
+/* Left side: name + tile bar */
+.display-card-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Right side: big VP number */
+.display-card-right {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
 }
 
 /* ── Lead badge ─────────────────────────────────────────────── */
@@ -110,12 +151,10 @@
 .display-player-name {
     font-family: 'Orbitron', sans-serif;
     font-weight: 700;
-    font-size: clamp(0.85rem, 2vw, 1.15rem);
+    font-size: clamp(1rem, 3vw, 1.4rem);
     text-transform: uppercase;
     letter-spacing: 0.15em;
     color: var(--accent);
-    text-align: center;
-    margin-top: 4px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -126,7 +165,7 @@
 .display-total-vp {
     font-family: 'Orbitron', sans-serif;
     font-weight: 900;
-    font-size: clamp(3rem, 7vw, 5rem);
+    font-size: clamp(3rem, 9vw, 6rem);
     color: var(--accent);
     text-shadow: 0 0 20px var(--accent);
     line-height: 1;
@@ -140,7 +179,7 @@
     color: #4a6080;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    margin-bottom: 8px;
+    text-align: right;
 }
 
 /* ── Tile bar row ───────────────────────────────────────────── */
@@ -149,7 +188,6 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    margin-top: 4px;
 }
 
 .display-bar-count {
@@ -160,7 +198,7 @@
     letter-spacing: 0.1em;
 }
 
-/* Tile bar — same 15-segment style as PlayerCard */
+/* Tile bar — 15-segment style */
 .bar-track {
     display: flex;
     gap: 2px;
@@ -188,19 +226,6 @@
 .bar-seg.max {
     background: #c0392b;
     box-shadow: 0 0 5px #c0392b;
-}
-
-/* ── Bottom summary panels ──────────────────────────────────── */
-.display-bottom-panels {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-@media (max-width: 480px) {
-    .display-bottom-panels {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* ── End-of-game overlay (no close button) ──────────────────── */
