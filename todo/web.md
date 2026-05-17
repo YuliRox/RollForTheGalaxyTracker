@@ -49,3 +49,18 @@
 ## Echtzeit-Sync
 - [x] Blazor-Komponenten abonnieren `OnStateChanged` und rufen `StateHasChanged()` auf
 - [x] Sicherstellen, dass `InvokeAsync(StateHasChanged)` thread-safe aufgerufen wird
+
+## Bugfixes
+
+### Progressbars
+- [ ] Ursache der sprunghaften Progressbar-Animationen analysieren (vermutlich State-Updates triggern Re-Render bevor Transition abgeschlossen)
+- [ ] Progressbars stabilisieren — Wert darf sich nur ändern wenn tatsächlich eine Nutzerinteraktion stattgefunden hat, nicht bei jedem StateHasChanged
+
+## Neue Features
+
+### Übersichtsseite (Display-Modus)
+- [ ] Eigene Route `/display` anlegen
+- [ ] Kompakte Ansicht: nur die wichtigsten Spielinformationen (Spieler-VP, Führung, VP-Pool-Stand, Tile-Leader)
+- [ ] Kein Bearbeitungsmodus — rein lesend, keine Counter oder Eingabefelder
+- [ ] Optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in Tischmitte)
+- [ ] Aktualisiert sich live über denselben `IGameStateService` wie die Hauptansicht

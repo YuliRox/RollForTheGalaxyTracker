@@ -124,6 +124,16 @@ Der Hinweis informiert darüber, dass die aktuelle Runde zu Ende gespielt wird, 
 - Namen, Farben und Spieleranzahl bleiben erhalten.
 - Erfordert eine Bestätigung, um versehentliches Zurücksetzen zu verhindern.
 
+### F-15 Übersichtsseite (Display-Modus)
+
+Eigene Seite unter `/display`, optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in der Tischmitte).
+
+- Zeigt pro Spieler: Name, Identifikationsfarbe, Gesamt-VP, Führungs-Markierung.
+- Zeigt den VP-Chip-Pool-Stand mit Warnstufe.
+- Zeigt den aktuellen Tile-Leader mit Warnstufe.
+- Rein lesend — keine Eingabefelder, keine Counter, keine Bearbeitungsfunktionen.
+- Aktualisiert sich live über denselben Spielzustand wie die Hauptansicht.
+
 ### F-14 Zustand
 
 - Der Spielzustand wird serverseitig gehalten und ist sofort für alle verbundenen Clients sichtbar (kein Reload nötig).
