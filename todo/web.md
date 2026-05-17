@@ -7,7 +7,7 @@
 
 ## Theme & Design
 - [x] Orbitron + Exo 2 (Google Fonts) einbinden
-- [ ] Schriftarten lokal einbetten: woff2-Dateien nach `wwwroot/fonts/` herunterladen, Google-Fonts-CDN-Link durch lokale `@font-face`-Regeln ersetzen
+- [x] Schriftarten lokal einbetten: woff2-Dateien nach `wwwroot/fonts/` herunterladen, Google-Fonts-CDN-Link durch lokale `@font-face`-Regeln ersetzen
 - [x] CSS Custom Properties für Farbpalette anlegen (siehe `doc/design-guide.md`)
 - [x] Animierten Sternenhintergrund implementieren (F-15)
 
