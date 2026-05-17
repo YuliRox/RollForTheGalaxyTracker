@@ -1227,7 +1227,7 @@ dotnet_diagnostic.rcs1250.severity = none
 dotnet_diagnostic.rcs1251.severity = suggestion
 
 # Normalize usage of infinite loop
-dotnet_diagnostic.rcs1252.severity = none
+dotnet_diagnostic.rcs1252.severity = error
 # Options: roslynator_infinite_loop_style
 
 # Format documentation comment summary
@@ -1724,3 +1724,87 @@ dotnet_diagnostic.RCS1098.severity = warning  # Constant on right side of compar
 dotnet_diagnostic.RCS1123.severity = warning  # Add parentheses when necessary
 dotnet_diagnostic.RCS1129.severity = warning  # Remove redundant field initialization
 dotnet_diagnostic.RCS1146.severity = warning  # Use conditional access
+
+# --- Bug-prevention / correctness ---
+dotnet_diagnostic.RCS1033.severity = warning  # Remove redundant boolean literal
+dotnet_diagnostic.RCS1044.severity = warning  # Remove original exception from throw statement
+dotnet_diagnostic.RCS1049.severity = warning  # Simplify boolean comparison
+dotnet_diagnostic.RCS1059.severity = warning  # Avoid locking on publicly accessible instance
+dotnet_diagnostic.RCS1068.severity = warning  # Simplify logical negation
+dotnet_diagnostic.RCS1075.severity = warning  # Avoid empty catch clause
+dotnet_diagnostic.RCS1166.severity = warning  # Value type object is never equal to null
+dotnet_diagnostic.RCS1168.severity = warning  # Parameter name differs from base
+dotnet_diagnostic.RCS1199.severity = warning  # Unnecessary null check
+dotnet_diagnostic.RCS1202.severity = warning  # Avoid NullReferenceException
+dotnet_diagnostic.RCS1215.severity = warning  # Expression is always equal to true/false
+dotnet_diagnostic.RCS1233.severity = warning  # Use short-circuiting operator
+dotnet_diagnostic.RCS1234.severity = warning  # Duplicate enum value
+dotnet_diagnostic.RCS1236.severity = warning  # Use exception filter
+dotnet_diagnostic.RCS1249.severity = warning  # Unnecessary null-forgiving operator
+
+# --- Dead / redundant code ---
+dotnet_diagnostic.RCS1031.severity = warning  # Remove unnecessary braces in switch section
+dotnet_diagnostic.RCS1032.severity = warning  # Remove redundant parentheses
+dotnet_diagnostic.RCS1034.severity = warning  # Remove redundant 'sealed' modifier
+dotnet_diagnostic.RCS1041.severity = warning  # Remove empty initializer
+dotnet_diagnostic.RCS1043.severity = warning  # Remove partial modifier from type with single part
+dotnet_diagnostic.RCS1066.severity = warning  # Remove empty finally clause
+dotnet_diagnostic.RCS1069.severity = warning  # Remove unnecessary case label
+dotnet_diagnostic.RCS1070.severity = warning  # Remove redundant default switch section
+dotnet_diagnostic.RCS1071.severity = warning  # Remove redundant base constructor call
+dotnet_diagnostic.RCS1074.severity = warning  # Remove redundant constructor
+dotnet_diagnostic.RCS1091.severity = warning  # Remove empty region
+dotnet_diagnostic.RCS1106.severity = warning  # Remove empty destructor
+dotnet_diagnostic.RCS1107.severity = warning  # Remove redundant ToCharArray call
+dotnet_diagnostic.RCS1114.severity = warning  # Remove redundant delegate creation
+dotnet_diagnostic.RCS1132.severity = warning  # Remove redundant overriding member
+dotnet_diagnostic.RCS1133.severity = warning  # Remove redundant Dispose/Close call
+dotnet_diagnostic.RCS1134.severity = warning  # Remove redundant statement
+dotnet_diagnostic.RCS1151.severity = warning  # Remove redundant cast
+dotnet_diagnostic.RCS1179.severity = warning  # Unnecessary assignment
+dotnet_diagnostic.RCS1192.severity = warning  # Unnecessary verbatim string
+dotnet_diagnostic.RCS1211.severity = warning  # Remove unnecessary else clause
+dotnet_diagnostic.RCS1212.severity = warning  # Remove redundant assignment
+dotnet_diagnostic.RCS1214.severity = warning  # Unnecessary interpolated string
+dotnet_diagnostic.RCS1216.severity = warning  # Unnecessary unsafe context
+dotnet_diagnostic.RCS1240.severity = warning  # Operator is unnecessary
+dotnet_diagnostic.RCS1244.severity = warning  # Simplify default expression
+dotnet_diagnostic.RCS1248.severity = warning  # Use IsNullOrEmpty pattern
+
+# --- Performance / allocations ---
+dotnet_diagnostic.RCS1186.severity = warning  # Use Regex instance instead of static method
+dotnet_diagnostic.RCS1198.severity = warning  # Avoid unnecessary boxing of value type
+dotnet_diagnostic.RCS1246.severity = warning  # Use element access instead of LINQ method
+dotnet_diagnostic.RCS1242.severity = warning  # Do not pass non-readonly struct by readonly ref
+dotnet_diagnostic.RCS1230.severity = warning  # Unnecessary explicit use of enumerator
+dotnet_diagnostic.RCS1217.severity = warning  # Convert interpolated string to concatenation
+
+# --- Readability / style ---
+dotnet_diagnostic.RCS1058.severity = warning  # Use compound assignment
+dotnet_diagnostic.RCS1061.severity = warning  # Merge if with nested if
+dotnet_diagnostic.RCS1073.severity = warning  # Convert if to return statement
+dotnet_diagnostic.RCS1084.severity = warning  # Use coalesce expression
+dotnet_diagnostic.RCS1089.severity = warning  # Use ++/-- instead of += 1
+dotnet_diagnostic.RCS1112.severity = warning  # Combine Enumerable.Where chains
+dotnet_diagnostic.RCS1124.severity = warning  # Inline local variable
+dotnet_diagnostic.RCS1155.severity = warning  # Use StringComparison
+dotnet_diagnostic.RCS1156.severity = warning  # Use string.Length instead of compare-to-empty
+dotnet_diagnostic.RCS1169.severity = warning  # Make field readonly
+dotnet_diagnostic.RCS1171.severity = warning  # Simplify lazy initialization
+dotnet_diagnostic.RCS1173.severity = warning  # Use coalesce expression
+dotnet_diagnostic.RCS1174.severity = warning  # Remove redundant async/await
+dotnet_diagnostic.RCS1190.severity = warning  # Join string expressions
+dotnet_diagnostic.RCS1205.severity = warning  # Order named arguments
+dotnet_diagnostic.RCS1206.severity = warning  # Use conditional access
+dotnet_diagnostic.RCS1207.severity = warning  # Convert anonymous function to method group
+dotnet_diagnostic.RCS1208.severity = warning  # Reduce if nesting
+dotnet_diagnostic.RCS1209.severity = warning  # Order modifiers
+dotnet_diagnostic.RCS1218.severity = warning  # Simplify code branching
+dotnet_diagnostic.RCS1220.severity = warning  # Use pattern matching (is + cast)
+dotnet_diagnostic.RCS1221.severity = warning  # Use pattern matching (as + null check)
+dotnet_diagnostic.RCS1238.severity = warning  # Avoid nested ?: operators
+dotnet_diagnostic.RCS1243.severity = warning  # Duplicate word in comment
+
+# --- Unused ---
+dotnet_diagnostic.RCS1164.severity = warning  # Unused type parameter
+dotnet_diagnostic.RCS1175.severity = warning  # Unused this parameter
