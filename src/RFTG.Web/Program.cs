@@ -14,6 +14,14 @@ builder.Services.AddOutputCache();
 
 builder.Services.AddSingleton<IGameStateService, InMemoryGameStateService>();
 
+// LAN access in development: listen on all network interfaces on a fixed port,
+// in addition to the localhost endpoints Aspire wires up via ASPNETCORE_URLS.
+if (builder.Environment.IsDevelopment())
+{
+    var lanPort = builder.Configuration.GetValue("LanHttpPort", 5080);
+    builder.WebHost.ConfigureKestrel(options => options.ListenAnyIP(lanPort));
+}
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -23,7 +31,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAntiforgery();
 
