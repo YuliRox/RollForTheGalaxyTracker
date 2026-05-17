@@ -1,0 +1,26 @@
+@if (!string.IsNullOrEmpty(Label))
+{
+    <div class="ctr-label">@Label</div>
+}
+<div class="ctr">
+    <button class="ctr-btn" disabled="@(!EffectiveCanDecrement)" @onclick="OnDecrement"
+            data-testid="@(string.IsNullOrEmpty(TestId) ? null : TestId + "-minus")">−</button>
+    <span class="ctr-val" style="min-width: @(Width)px"
+          data-testid="@(string.IsNullOrEmpty(TestId) ? null : TestId + "-val")">@Value</span>
+    <button class="ctr-btn" disabled="@(!CanIncrement)" @onclick="OnIncrement"
+            data-testid="@(string.IsNullOrEmpty(TestId) ? null : TestId + "-plus")">+</button>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public int Value { get; set; }
+    [Parameter, EditorRequired] public EventCallback OnDecrement { get; set; }
+    [Parameter, EditorRequired] public EventCallback OnIncrement { get; set; }
+    /// <summary>When not set by caller, defaults to Value &gt; 0.</summary>
+    [Parameter] public bool? CanDecrement { get; set; }
+    [Parameter] public bool CanIncrement { get; set; } = true;
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public int Width { get; set; } = 26;
+    [Parameter] public string? TestId { get; set; }
+
+    private bool EffectiveCanDecrement => CanDecrement ?? (Value > 0);
+}

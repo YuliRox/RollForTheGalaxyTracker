@@ -1,0 +1,43 @@
+@using RFTG.Web.State
+@inject IGameStateService GameStateService
+@implements IDisposable
+
+<div class="vp-pool-panel">
+    <div class="vpp-label">VP-Chip-Pool</div>
+    <div class="vpp-number @ColorClass" data-testid="vp-pool-remaining">@Remaining</div>
+    <div class="vpp-sublabel">von @Total VP-Chips</div>
+    <div class="vpp-bar-track">
+        <div class="vpp-bar-fill @ColorClass" style="width: @BarWidthPercent%"></div>
+    </div>
+</div>
+
+@code {
+    private GameState State => GameStateService.Current;
+
+    private int Total => State.VpChipPoolTotal;
+    private int Remaining => State.VpChipPoolRemaining;
+    private double Fraction => Total > 0 ? (double)Remaining / Total : 0;
+
+    private string ColorClass =>
+        Fraction <= 0.20 ? "critical" :
+        Fraction <= 0.40 ? "warning"  :
+                           "normal";
+
+    private double BarWidthPercent =>
+        Total > 0 ? Math.Max(0, Math.Min(100, Fraction * 100)) : 0;
+
+    protected override void OnInitialized()
+    {
+        GameStateService.OnStateChanged += HandleStateChanged;
+    }
+
+    private void HandleStateChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        GameStateService.OnStateChanged -= HandleStateChanged;
+    }
+}

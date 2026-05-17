@@ -1,0 +1,56 @@
+@using RFTG.Web.State
+@inject IGameStateService GameStateService
+@implements IDisposable
+
+<div class="card tile-leader-panel">
+    <div class="tlp-label">Tile-Leader</div>
+
+    @if (LeaderTiles == 0)
+    {
+        <div class="tlp-neutral">— noch keine Tiles —</div>
+    }
+    else
+    {
+        <div class="tlp-number @ColorClass">@LeaderNames – @LeaderTiles Tiles</div>
+        <div class="tlp-bar-track">
+            <div class="tlp-bar-fill @ColorClass" style="width: @BarWidthPercent%"></div>
+        </div>
+    }
+</div>
+
+@code {
+    private GameState State => GameStateService.Current;
+
+    private int LeaderTiles =>
+        State.ActivePlayers.Any()
+            ? State.ActivePlayers.Max(p => p.Scores.TileTotal)
+            : 0;
+
+    private string LeaderNames =>
+        string.Join(", ", State.ActivePlayers
+            .Where(p => p.Scores.TileTotal == LeaderTiles)
+            .Select(p => p.Name));
+
+    private string ColorClass =>
+        LeaderTiles >= 13 ? "critical" :
+        LeaderTiles >= 10 ? "warning"  :
+                            "normal-green";
+
+    private double BarWidthPercent =>
+        Math.Max(0, Math.Min(100, LeaderTiles / 15.0 * 100));
+
+    protected override void OnInitialized()
+    {
+        GameStateService.OnStateChanged += HandleStateChanged;
+    }
+
+    private void HandleStateChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        GameStateService.OnStateChanged -= HandleStateChanged;
+    }
+}

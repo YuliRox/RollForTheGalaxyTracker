@@ -1,0 +1,193 @@
+@using RFTG.Web.State
+@inject IGameStateService State
+@implements IDisposable
+
+@{
+    var players = State.Current.ActivePlayers;
+    if (PlayerIndex < 0 || PlayerIndex >= players.Count)
+        return;
+
+    var player = players[PlayerIndex];
+    var scores = player.Scores;
+    var wc = scores.WorldCount;
+    var dc = scores.DevCount;
+    var tc = scores.TileTotal;
+}
+
+<div class="card @(IsLeading ? "leading" : "")" style="--accent: @player.Color"
+     data-testid="player-card-@PlayerIndex">
+    <div class="lead-badge" data-testid="lead-badge-@PlayerIndex">FÜHRT</div>
+
+    @* Header row *@
+    <div class="card-top">
+        <div class="color-swatch">
+            <input type="color" value="@player.Color"
+                   @oninput="@(e => State.SetPlayerColor(PlayerIndex, e.Value?.ToString() ?? player.Color))" />
+        </div>
+        <input class="player-name"
+               value="@player.Name"
+               placeholder="Name"
+               @onchange="@(e => State.SetPlayerName(PlayerIndex, e.Value?.ToString() ?? player.Name))" />
+    </div>
+
+    @* Total VP *@
+    <div class="total-vp">
+        <div class="number" data-testid="player-vp-@PlayerIndex">@scores.TotalVp</div>
+        <div class="label">Gesamt-VP</div>
+    </div>
+    <div class="div"></div>
+
+    @* Tile bar *@
+    <div class="total-bar-row">
+        <div class="total-bar-label">
+            <span class="total-bar-txt">Tiles <span class="bar-hint">(Siedl. / Entw.)</span></span>
+            <span class="total-bar-count">@tc/15</span>
+        </div>
+        <div class="bar-track">
+            @for (int i = 0; i < 15; i++)
+            {
+                string cls;
+                if (i >= tc)
+                    cls = "bar-seg";
+                else if (tc == 15 && i == 14)
+                    cls = "bar-seg max";
+                else
+                    cls = "bar-seg " + (i < wc ? "w" : "d");
+                <div class="@cls"></div>
+            }
+        </div>
+    </div>
+    <div class="div"></div>
+
+    @* Siedlungen *@
+    <div class="sec-head">Siedlungen</div>
+    <div class="tile-section">
+        <div class="trow">
+            <span class="trow-label">Anzahl</span>
+            <Counter Value="@scores.WorldCount"
+                     OnDecrement="@(() => Adjust(ScoreField.WorldCount, -1))"
+                     OnIncrement="@(() => Adjust(ScoreField.WorldCount, +1))"
+                     CanIncrement="@(scores.TileTotal < 15)"
+                     TestId="@($"worldcount-{PlayerIndex}")" />
+        </div>
+        <div class="trow">
+            <span class="trow-label">VP</span>
+            <Counter Value="@scores.WorldVp"
+                     OnDecrement="@(() => Adjust(ScoreField.WorldVp, -1))"
+                     OnIncrement="@(() => Adjust(ScoreField.WorldVp, +1))"
+                     TestId="@($"worldvp-{PlayerIndex}")" />
+        </div>
+        <div class="trow">
+            <span class="trow-label">Bonus-VP</span>
+            <Counter Value="@scores.WorldBonusVp"
+                     OnDecrement="@(() => Adjust(ScoreField.WorldBonusVp, -1))"
+                     OnIncrement="@(() => Adjust(ScoreField.WorldBonusVp, +1))"
+                     TestId="@($"worldbonusvp-{PlayerIndex}")" />
+        </div>
+    </div>
+    <div class="div"></div>
+
+    @* Entwicklungen *@
+    <div class="sec-head">Entwicklungen</div>
+    <div class="tile-section">
+        <div class="trow">
+            <span class="trow-label">Anzahl</span>
+            <Counter Value="@scores.DevCount"
+                     OnDecrement="@(() => Adjust(ScoreField.DevCount, -1))"
+                     OnIncrement="@(() => Adjust(ScoreField.DevCount, +1))"
+                     CanIncrement="@(scores.TileTotal < 15)"
+                     TestId="@($"devcount-{PlayerIndex}")" />
+        </div>
+        <div class="trow">
+            <span class="trow-label">VP</span>
+            <Counter Value="@scores.DevVp"
+                     OnDecrement="@(() => Adjust(ScoreField.DevVp, -1))"
+                     OnIncrement="@(() => Adjust(ScoreField.DevVp, +1))"
+                     TestId="@($"devvp-{PlayerIndex}")" />
+        </div>
+        <div class="trow">
+            <span class="trow-label">Bonus-VP</span>
+            <Counter Value="@scores.DevBonusVp"
+                     OnDecrement="@(() => Adjust(ScoreField.DevBonusVp, -1))"
+                     OnIncrement="@(() => Adjust(ScoreField.DevBonusVp, +1))"
+                     TestId="@($"devbonusvp-{PlayerIndex}")" />
+        </div>
+    </div>
+    <div class="div"></div>
+
+    @* VP-Chips & Ziele *@
+    <div class="sec-head">VP-Chips &amp; Ziele</div>
+    <div class="srow">
+        <span class="slabel">VP-Chips</span>
+        <Counter Value="@scores.VpChips"
+                 OnDecrement="@(() => Adjust(ScoreField.VpChips, -1))"
+                 OnIncrement="@(() => Adjust(ScoreField.VpChips, +1))"
+                 TestId="@($"vpchips-{PlayerIndex}")" />
+    </div>
+    <div class="srow">
+        <span class="slabel">Ziele</span>
+        <Counter Value="@scores.Goals"
+                 OnDecrement="@(() => Adjust(ScoreField.Goals, -1))"
+                 OnIncrement="@(() => Adjust(ScoreField.Goals, +1))" />
+    </div>
+    <div class="div"></div>
+
+    @* Kugelschiff *@
+    <div class="sec-head">Kugelschiff</div>
+    <div class="srow">
+        <span class="slabel">
+            2-Punkt-Flächen
+            @if (scores.Settler2Pt > 0)
+            {
+                <span class="vp-note">= @(scores.Settler2Pt) VP</span>
+            }
+        </span>
+        <Counter Value="@scores.Settler2Pt"
+                 OnDecrement="@(() => Adjust(ScoreField.Settler2Pt, -1))"
+                 OnIncrement="@(() => Adjust(ScoreField.Settler2Pt, +1))" />
+    </div>
+    <div class="srow">
+        <span class="slabel">
+            4-Punkt-Flächen
+            @if (scores.Settler4Pt > 0)
+            {
+                <span class="vp-note">= @(scores.Settler4Pt * 2) VP</span>
+            }
+        </span>
+        <Counter Value="@scores.Settler4Pt"
+                 OnDecrement="@(() => Adjust(ScoreField.Settler4Pt, -1))"
+                 OnIncrement="@(() => Adjust(ScoreField.Settler4Pt, +1))" />
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public int PlayerIndex { get; set; }
+
+    protected override void OnInitialized()
+    {
+        State.OnStateChanged += HandleChanged;
+    }
+
+    private void HandleChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        State.OnStateChanged -= HandleChanged;
+    }
+
+    private void Adjust(ScoreField field, int delta) =>
+        State.AdjustScore(PlayerIndex, field, delta);
+
+    private bool IsLeading
+    {
+        get
+        {
+            var players = State.Current.ActivePlayers;
+            if (players.Count == 0 || PlayerIndex >= players.Count) return false;
+            int myVp = players[PlayerIndex].Scores.TotalVp;
+            if (myVp <= 0) return false;
+            int maxVp = players.Max(p => p.Scores.TotalVp);
+            return myVp >= maxVp;
+        }
+    }
+}
