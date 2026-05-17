@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RFTG.AppHost\RFTG.AppHost.csproj" />
+    <ProjectReference Include="..\RFTG.Web\RFTG.Web.csproj" />
   </ItemGroup>
 
   <ItemGroup>
