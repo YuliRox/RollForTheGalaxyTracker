@@ -1,0 +1,233 @@
+/* ── Header ─────────────────────────────────────────────────── */
+header {
+    position: relative;
+    text-align: center;
+    margin: 1rem 0 1.5rem;
+}
+
+.header-center h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1rem, 4vw, 1.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #fff;
+    margin: 0;
+}
+
+.subtitle {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    color: #7090b0;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.7rem;
+}
+
+/* ── Player switcher ────────────────────────────────────────── */
+.player-switcher {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 4px;
+}
+
+.player-switcher button {
+    width: 30px;
+    height: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    background: #0d1626;
+    border: 1px solid var(--border);
+    color: #c8d8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.player-switcher button.active,
+.player-switcher button:hover {
+    background: var(--glow);
+    color: #000;
+}
+
+/* ── Top panels grid ────────────────────────────────────────── */
+.top-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+/* ── Players grid ───────────────────────────────────────────── */
+.players {
+    display: grid;
+    grid-template-columns: repeat(var(--player-count, 2), 1fr);
+    gap: 12px;
+    margin: 1rem 0;
+}
+
+@media (max-width: 640px) {
+    .players {
+        grid-template-columns: 1fr !important;
+    }
+
+    .top-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .player-switcher {
+        position: static;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+}
+
+/* ── Reset row ──────────────────────────────────────────────── */
+.reset-row {
+    text-align: center;
+    margin: 2rem 0 1rem;
+}
+
+.reset-btn {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    background: transparent;
+    color: #7090b0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.reset-btn:hover {
+    color: #e74c3c;
+    border-color: #e74c3c;
+    box-shadow: 0 0 8px rgba(231, 76, 60, 0.4);
+}
+
+/* ── Reset modal ────────────────────────────────────────────── */
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 15, 0.88);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background: #0d1728;
+    border: 1px solid #1a2f50;
+    border-radius: 14px;
+    max-width: 460px;
+    width: 90%;
+    padding: 24px;
+    font-family: 'Exo 2', sans-serif;
+    color: #c8d8f0;
+}
+
+.modal p {
+    margin: 0 0 4px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.modal-btn {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.modal-btn.confirm {
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    background: transparent;
+}
+
+.modal-btn.confirm:hover {
+    background: #e74c3c;
+    color: #000;
+}
+
+.modal-btn.cancel {
+    border: 1px solid var(--border);
+    color: #c8d8f0;
+    background: transparent;
+}
+
+.modal-btn.cancel:hover {
+    border-color: var(--glow);
+}
+
+/* ── End-of-game overlay ────────────────────────────────────── */
+#wb {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 15, 0.93);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+#wb h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.3rem, 6vw, 2.6rem);
+    color: var(--star);
+    text-shadow: 0 0 30px var(--star);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin: 0 0 1rem;
+}
+
+#wb .wb-sub {
+    font-family: 'Exo 2', sans-serif;
+    color: #c8d8f0;
+    font-size: 1rem;
+    margin: 0 0 2rem;
+    line-height: 1.6;
+}
+
+#wb .wb-close {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    background: transparent;
+    color: #7090b0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+#wb .wb-close:hover {
+    color: var(--star);
+    border-color: var(--star);
+    box-shadow: 0 0 8px rgba(255, 232, 124, 0.4);
+}

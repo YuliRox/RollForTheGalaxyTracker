@@ -1,7 +1,91 @@
-﻿@page "/"
+@page "/"
+@rendermode InteractiveServer
+@using RFTG.Web.State
+@inject IGameStateService State
+@implements IDisposable
 
-<PageTitle>Home</PageTitle>
+<PageTitle>RFTG Rivalry Tracker</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="wrapper">
+    <header>
+        <div class="header-center">
+            <h1>RFTG Rivalry Tracker</h1>
+            <div class="subtitle">Roll for the Galaxy</div>
+        </div>
+        <div class="player-switcher">
+            @foreach (var n in new[] { 2, 3, 4, 5 })
+            {
+                <button class="@(State.Current.PlayerCount == n ? "active" : "")"
+                        data-testid="switch-@n"
+                        @onclick="@(() => State.SetPlayerCount(n))">@n</button>
+            }
+        </div>
+    </header>
 
-Welcome to your new app.
+    <div class="top-panels">
+        <VpPoolPanel />
+        <TileLeaderPanel />
+    </div>
+
+    @{
+        var count = State.Current.PlayerCount;
+    }
+    <div class="players" style="--player-count: @count">
+        @for (int i = 0; i < count; i++)
+        {
+            var idx = i;
+            <PlayerCard PlayerIndex="@idx" />
+        }
+    </div>
+
+    <div class="reset-row">
+        <button class="reset-btn" data-testid="reset-btn" @onclick="ShowResetConfirm">Spiel zurücksetzen</button>
+    </div>
+</div>
+
+@if (_showResetModal)
+{
+    <div class="modal-bg" @onclick="HideResetConfirm">
+        <div class="modal" @onclick:stopPropagation="true">
+            <p>Alle Spielerstände auf 0 zurücksetzen? Namen, Farben und Spieleranzahl bleiben erhalten.</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" @onclick="HideResetConfirm">Abbrechen</button>
+                <button class="modal-btn confirm" data-testid="reset-confirm" @onclick="ConfirmReset">Zurücksetzen</button>
+            </div>
+        </div>
+    </div>
+}
+
+@if (State.Current.EndOfGameTriggered && !State.Current.EndOfGameDismissed)
+{
+    <div id="wb" data-testid="end-overlay">
+        <h2>Spielende eingeleitet</h2>
+        <p class="wb-sub">Die aktuelle Runde wird zu Ende gespielt, bevor gewertet wird.<br />Die Punktzählung läuft normal weiter.</p>
+        <button class="wb-close" @onclick="@(() => State.DismissEndOfGame())">Schließen</button>
+    </div>
+}
+
+@code {
+    private bool _showResetModal;
+
+    protected override void OnInitialized()
+    {
+        State.OnStateChanged += HandleStateChanged;
+    }
+
+    private void HandleStateChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        State.OnStateChanged -= HandleStateChanged;
+    }
+
+    private void ShowResetConfirm() => _showResetModal = true;
+    private void HideResetConfirm() => _showResetModal = false;
+
+    private void ConfirmReset()
+    {
+        State.Reset();
+        _showResetModal = false;
+    }
+}
