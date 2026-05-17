@@ -22,7 +22,7 @@
 ### Spieler
 
 - Name (frei editierbar, Standard: „Spieler N")
-- Identifikationsfarbe (frei wählbar, Standard aus Palette)
+- Identifikationsfarbe (auswählbar aus den im Spiel verfügbaren Farben, Standard aus Reihenfolge der Palette — keine freie Farbwahl)
 - Spielerstand (alle Felder starten bei 0)
 
 ---

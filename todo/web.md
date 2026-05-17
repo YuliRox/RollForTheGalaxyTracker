@@ -65,3 +65,16 @@
 - [x] Kein Bearbeitungsmodus — rein lesend, keine Counter oder Eingabefelder
 - [x] Optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in Tischmitte)
 - [x] Aktualisiert sich live über denselben `IGameStateService` wie die Hauptansicht
+- [ ] Layout für vertikalen Screen optimieren (Portrait-Orientierung, einspaltig, große Schrift)
+- [ ] Link zur `/display`-Seite in der Hauptnavigation ergänzen
+
+## Bugfixes
+
+### Kontrast
+- [ ] Überschriften-Kontrast erhöhen — auf dunklem Hintergrund zu wenig lesbar (hellere Farbe oder stärkere Gewichtung)
+
+### Tile-Progressbar
+- [ ] Zweifarbige Darstellung: Siedlungs-Segmente und Entwicklungs-Segmente in unterschiedlichen Farben (analog Design Guide)
+
+### Farbauswahl
+- [ ] Farbpicker auf definierte Liste der im Spiel verfügbaren Spielerfarben beschränken (keine freie Farbwahl mehr)
