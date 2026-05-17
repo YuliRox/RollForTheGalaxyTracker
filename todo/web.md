@@ -81,6 +81,8 @@
 
 ### Farbauswahl
 - [x] Farbpicker auf definierte Liste der im Spiel verfügbaren Spielerfarben beschränken (keine freie Farbwahl mehr)
+- [ ] Jede Spielerfarbe darf nur einmal vergeben sein — bereits belegte Farben in der Auswahl deaktivieren bzw. ausblenden
+- [ ] Statt der dauerhaft sichtbaren Swatch-Leiste einen kleinen Button neben dem Spielernamen, der ein Popover/Dropdown mit den verfügbaren (noch unbenutzten) Farben öffnet
 
 ## State-Service Härtung
 
