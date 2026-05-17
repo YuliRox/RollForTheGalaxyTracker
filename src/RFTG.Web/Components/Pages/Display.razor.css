@@ -1,0 +1,237 @@
+/* ── Wrapper ────────────────────────────────────────────────── */
+.display-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.display-header {
+    text-align: center;
+    margin: 1rem 0 1.5rem;
+}
+
+.display-header-center h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1rem, 4vw, 1.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #fff;
+    margin: 0;
+}
+
+.display-subtitle {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    color: #7090b0;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.7rem;
+}
+
+/* ── Players grid ───────────────────────────────────────────── */
+.display-players {
+    display: grid;
+    grid-template-columns: repeat(var(--player-count, 2), 1fr);
+    gap: 14px;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 860px) {
+    .display-players {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .display-players {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Display card ───────────────────────────────────────────── */
+.display-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px 18px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: box-shadow 0.3s;
+}
+
+/* Top accent line using accent color */
+.display-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    border-radius: 14px 14px 0 0;
+}
+
+.display-card.leading {
+    box-shadow: 0 0 18px rgba(255, 232, 124, 0.15);
+}
+
+/* ── Lead badge ─────────────────────────────────────────────── */
+.display-lead-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--star);
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 7px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.display-card.leading .display-lead-badge {
+    opacity: 1;
+}
+
+/* ── Player name ────────────────────────────────────────────── */
+.display-player-name {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.85rem, 2vw, 1.15rem);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-align: center;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* ── Total VP number ────────────────────────────────────────── */
+.display-total-vp {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 7vw, 5rem);
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.display-vp-label {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.65rem;
+    color: #4a6080;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+}
+
+/* ── Tile bar row ───────────────────────────────────────────── */
+.display-bar-row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.display-bar-count {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    color: #7090b0;
+    text-align: right;
+    letter-spacing: 0.1em;
+}
+
+/* Tile bar — same 15-segment style as PlayerCard */
+.bar-track {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+}
+
+.bar-seg {
+    flex: 1;
+    height: 100%;
+    background: #0f1a2e;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+
+.bar-seg.w {
+    background: #38bdf8;
+    box-shadow: 0 0 3px #38bdf8;
+}
+
+.bar-seg.d {
+    background: var(--accent);
+    box-shadow: 0 0 3px var(--accent);
+}
+
+.bar-seg.max {
+    background: #c0392b;
+    box-shadow: 0 0 5px #c0392b;
+}
+
+/* ── Bottom summary panels ──────────────────────────────────── */
+.display-bottom-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .display-bottom-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── End-of-game overlay (no close button) ──────────────────── */
+#wb {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 15, 0.93);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+#wb h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.3rem, 6vw, 2.6rem);
+    color: var(--star);
+    text-shadow: 0 0 30px var(--star);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin: 0 0 1rem;
+}
+
+#wb .wb-sub {
+    font-family: 'Exo 2', sans-serif;
+    color: #c8d8f0;
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.6;
+}

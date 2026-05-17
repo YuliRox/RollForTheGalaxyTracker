@@ -1,0 +1,84 @@
+@page "/display"
+@rendermode InteractiveServer
+@using RFTG.Web.State
+@inject IGameStateService State
+@implements IDisposable
+
+<PageTitle>RFTG Display</PageTitle>
+
+<div class="display-wrapper">
+    <header class="display-header">
+        <div class="display-header-center">
+            <h1>RFTG Display</h1>
+            <div class="display-subtitle">live übersicht</div>
+        </div>
+    </header>
+
+    @{
+        var gs = State.Current;
+        var players = gs.ActivePlayers;
+        var count = players.Count;
+        int maxVp = players.Count > 0 ? players.Max(p => p.Scores.TotalVp) : 0;
+    }
+
+    <div class="display-players" style="--player-count: @count">
+        @foreach (var player in players)
+        {
+            var scores = player.Scores;
+            var wc = scores.WorldCount;
+            var tc = scores.TileTotal;
+            bool leading = scores.TotalVp > 0 && scores.TotalVp >= maxVp;
+
+            <div class="display-card @(leading ? "leading" : "")" style="--accent: @player.Color">
+                <div class="display-lead-badge">★ FÜHRT</div>
+                <div class="display-player-name">@player.Name</div>
+                <div class="display-total-vp">@scores.TotalVp</div>
+                <div class="display-vp-label">Gesamt-VP</div>
+
+                <div class="display-bar-row">
+                    <div class="display-bar-count">@tc / 15</div>
+                    <div class="bar-track">
+                        @for (int i = 0; i < 15; i++)
+                        {
+                            string cls;
+                            if (i >= tc)
+                                cls = "bar-seg";
+                            else if (tc == 15 && i == 14)
+                                cls = "bar-seg max";
+                            else
+                                cls = "bar-seg " + (i < wc ? "w" : "d");
+                            <div class="@cls"></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="display-bottom-panels">
+        <VpPoolPanel />
+        <TileLeaderPanel />
+    </div>
+</div>
+
+@if (State.Current.EndOfGameTriggered && !State.Current.EndOfGameDismissed)
+{
+    <div id="wb" data-testid="display-end-overlay">
+        <h2>Spielende eingeleitet</h2>
+        <p class="wb-sub">Die aktuelle Runde wird zu Ende gespielt, bevor gewertet wird.<br />Die Punktzählung läuft normal weiter.</p>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        State.OnStateChanged += HandleStateChanged;
+    }
+
+    private void HandleStateChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        State.OnStateChanged -= HandleStateChanged;
+    }
+}

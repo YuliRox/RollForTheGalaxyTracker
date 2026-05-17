@@ -53,14 +53,15 @@
 ## Bugfixes
 
 ### Progressbars
-- [ ] Ursache der sprunghaften Progressbar-Animationen analysieren (vermutlich State-Updates triggern Re-Render bevor Transition abgeschlossen)
-- [ ] Progressbars stabilisieren — Wert darf sich nur ändern wenn tatsächlich eine Nutzerinteraktion stattgefunden hat, nicht bei jedem StateHasChanged
+<!-- Fix: each panel caches a value-snapshot in HandleStateChanged and skips InvokeAsync(StateHasChanged) when nothing visible changed, preventing mid-transition DOM mutations. -->
+- [x] Ursache der sprunghaften Progressbar-Animationen analysieren (vermutlich State-Updates triggern Re-Render bevor Transition abgeschlossen)
+- [x] Progressbars stabilisieren — Wert darf sich nur ändern wenn tatsächlich eine Nutzerinteraktion stattgefunden hat, nicht bei jedem StateHasChanged
 
 ## Neue Features
 
 ### Übersichtsseite (Display-Modus)
-- [ ] Eigene Route `/display` anlegen
-- [ ] Kompakte Ansicht: nur die wichtigsten Spielinformationen (Spieler-VP, Führung, VP-Pool-Stand, Tile-Leader)
-- [ ] Kein Bearbeitungsmodus — rein lesend, keine Counter oder Eingabefelder
-- [ ] Optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in Tischmitte)
-- [ ] Aktualisiert sich live über denselben `IGameStateService` wie die Hauptansicht
+- [x] Eigene Route `/display` anlegen
+- [x] Kompakte Ansicht: nur die wichtigsten Spielinformationen (Spieler-VP, Führung, VP-Pool-Stand, Tile-Leader)
+- [x] Kein Bearbeitungsmodus — rein lesend, keine Counter oder Eingabefelder
+- [x] Optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in Tischmitte)
+- [x] Aktualisiert sich live über denselben `IGameStateService` wie die Hauptansicht
