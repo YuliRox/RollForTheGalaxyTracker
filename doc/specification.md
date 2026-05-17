@@ -65,7 +65,7 @@ Tile-Gesamt = Siedlungen-Anzahl + Entwicklungen-Anzahl  (max. 15)
 ### F-04 Tile-Fortschritt
 
 - Zeigt den kombinierten Tile-Fortschritt (Siedlungen + Entwicklungen) auf einer Skala von 0 bis 15.
-- Siedlungs- und Entwicklungs-Tiles sind visuell unterschieden.
+- Siedlungs- und Entwicklungs-Tiles sind durch zwei feste Farben unterschieden — unabhängig von der Spielerfarbe.
 - Tile-Gesamt kann 15 nicht überschreiten; Erhöhungen über das Limit werden verhindert.
 
 ### F-05 Siedlungen
