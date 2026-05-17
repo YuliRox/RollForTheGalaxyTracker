@@ -134,13 +134,24 @@
 }
 
 .total-bar-txt {
-    font-size: .65rem;
-    color: #4a6080;
+    font-size: .7rem;
+    color: #c8d8f0;
+    letter-spacing: .04em;
 }
 
 .bar-hint {
-    font-size: .56rem;
-    color: #2a4060;
+    font-size: .6rem;
+    color: #a8c0d8;
+}
+
+.bar-hint-w {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+.bar-hint-d {
+    color: #a78bfa;
+    font-weight: 600;
 }
 
 .total-bar-count {
@@ -181,10 +192,11 @@
 /* ── Section heading ────────────────────────────────────────────────────────── */
 .sec-head {
     font-family: 'Orbitron', sans-serif;
-    font-size: .6rem;
+    font-size: .62rem;
+    font-weight: 700;
     letter-spacing: .18em;
     text-transform: uppercase;
-    color: #7090b0;
+    color: #b8d0e8;
     padding: 7px 0 2px;
 }
 
@@ -203,7 +215,7 @@
 
 .trow-label {
     font-size: .67rem;
-    color: #7090b0;
+    color: #a8c0d8;
     width: 62px;
     flex-shrink: 0;
 }
@@ -223,7 +235,7 @@
 
 .slabel {
     font-size: .68rem;
-    color: #7090b0;
+    color: #a8c0d8;
     flex: 1;
     min-width: 0;
 }
