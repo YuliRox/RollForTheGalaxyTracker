@@ -28,7 +28,7 @@
 
 ## Stabilität
 
-- [ ] `WebFrontendRootReturnsOk` schlägt zuverlässig fehl, weil der Integrationstest einen eigenen AppHost in-process startet und dieser an den fixen LAN-Ports (5080/5443) hängenbleibt. Lösung: LAN-Endpoints nur registrieren, wenn nicht im Test-Kontext (`builder.ExecutionContext.IsRunMode` o.ä.), oder per Config-Schalter abschaltbar machen.
+- [x] `WebFrontendRootReturnsOk`: LAN-Endpoints (5080/5443) werden nur im Run-Mode registriert (`builder.ExecutionContext.IsRunMode`), sodass der Test-AppHost keine fixen Ports belegt.
 
 ## UI-Tests (Playwright)
 
