@@ -5,7 +5,7 @@
     border-radius: 14px;
     padding: 14px 12px 16px;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .card::before {
@@ -15,6 +15,7 @@
     left: 0;
     right: 0;
     height: 3px;
+    border-radius: 14px 14px 0 0;
     background: var(--accent);
     box-shadow: 0 0 12px var(--accent);
 }
@@ -48,30 +49,82 @@
     margin-bottom: 12px;
 }
 
-.color-swatches {
-    display: flex;
-    gap: 4px;
-    align-items: center;
+/* ── Color picker (trigger + popover) ───────────────────────────────────────── */
+.color-picker-wrap {
+    position: relative;
     flex-shrink: 0;
 }
 
-.swatch-btn {
-    width: 16px;
-    height: 16px;
+.color-trigger {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.25);
+    padding: 0;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.color-trigger:hover {
+    border-color: rgba(255,255,255,.7);
+    transform: scale(1.1);
+}
+
+.color-backdrop {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: 100;
+}
+
+.color-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 101;
+    background: #0d1b2e;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.6);
+    outline: none;
+}
+
+.popover-swatch-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.popover-swatch {
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: 2px solid rgba(255,255,255,.15);
     padding: 0;
     cursor: pointer;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    flex-shrink: 0;
 }
 
-.swatch-btn:hover {
-    border-color: rgba(255,255,255,.5);
+.popover-swatch:hover {
+    border-color: rgba(255,255,255,.7);
+    transform: scale(1.15);
 }
 
-.swatch-btn.swatch-active {
+.popover-swatch.popover-swatch-selected {
     border-color: #fff;
-    box-shadow: 0 0 5px rgba(255,255,255,.6);
+    box-shadow: 0 0 7px rgba(255,255,255,.7);
+}
+
+.popover-swatch-hint {
+    font-size: .58rem;
+    color: #7a9ab8;
+    white-space: nowrap;
+    letter-spacing: .03em;
 }
 
 .player-name {

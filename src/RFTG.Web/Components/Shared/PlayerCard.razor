@@ -20,17 +20,43 @@
 
     @* Header row *@
     <div class="card-top">
-        <div class="color-swatches">
-            @{ int colorIndex = 0; }
-            @foreach (var c in PlayerPalette.Colors)
+        @* Color picker trigger *@
+        <div class="color-picker-wrap">
+            <button class="color-trigger"
+                    style="background: @player.Color; box-shadow: 0 0 6px @player.Color"
+                    aria-label="Farbe wählen"
+                    data-testid="color-trigger-@PlayerIndex"
+                    @onclick="ToggleColorPicker"></button>
+
+            @if (_pickerOpen)
             {
-                var ci = colorIndex++;
-                <button class="swatch-btn @(c == player.Color ? "swatch-active" : "")"
-                        style="background: @c"
-                        aria-label="@c"
-                        data-testid="swatch-@(PlayerIndex)-@ci"
-                        data-active="@(c == player.Color ? "true" : "false")"
-                        @onclick="@(() => State.SetPlayerColor(PlayerIndex, c))"></button>
+                @* Backdrop — closes picker on outside click *@
+                <div class="color-backdrop" @onclick="CloseColorPicker"></div>
+
+                @* Popover *@
+                <div class="color-popover"
+                     tabindex="-1"
+                     @onkeydown="HandlePickerKey"
+                     @ref="_popoverRef">
+                    @{ int colorIndex = 0; }
+                    @foreach (var c in PlayerPalette.Colors)
+                    {
+                        var ci = colorIndex++;
+                        var holder = State.Current.AllPlayers.FirstOrDefault(p => p.Color == c && p.Index != PlayerIndex);
+                        var isSelected = c == player.Color;
+                        <div class="popover-swatch-wrap">
+                            <button class="popover-swatch @(isSelected ? "popover-swatch-selected" : "")"
+                                    style="background: @c; box-shadow: 0 0 5px @c"
+                                    aria-label="@c"
+                                    data-testid="popover-swatch-@(PlayerIndex)-@ci"
+                                    @onclick="@(() => PickColor(c))"></button>
+                            @if (holder is not null)
+                            {
+                                <span class="popover-swatch-hint">@holder.Name</span>
+                            }
+                        </div>
+                    }
+                </div>
             }
         </div>
         <input class="player-name"
@@ -170,6 +196,23 @@
 
 @code {
     [Parameter, EditorRequired] public int PlayerIndex { get; set; }
+
+    private bool _pickerOpen;
+    private ElementReference _popoverRef;
+
+    private void ToggleColorPicker() => _pickerOpen = !_pickerOpen;
+    private void CloseColorPicker() => _pickerOpen = false;
+
+    private void PickColor(string color)
+    {
+        State.SetPlayerColor(PlayerIndex, color);
+        _pickerOpen = false;
+    }
+
+    private void HandlePickerKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") _pickerOpen = false;
+    }
 
     // Snapshot: player scores tuple + IsLeading — skip re-render when nothing visible changed.
     private (int WorldCount, int WorldVp, int WorldBonusVp,

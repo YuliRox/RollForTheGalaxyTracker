@@ -407,6 +407,55 @@ public class GameStateServiceTests
         svc.Current.EndOfGameTriggered.Should().BeTrue();
     }
 
+    // ── 18. SetPlayerColor: taking another player's colour performs atomic swap ──
+
+    [Fact]
+    public void SetPlayerColor_TakingAnotherPlayersColor_SwapsThem()
+    {
+        // Arrange — use 5 active players so all slots are live
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(5);
+
+        // Default: player 0 = "#22d3ee", player 1 = "#f87171"
+        string colorA = svc.Current.ActivePlayers[0].Color; // "#22d3ee"
+        string colorB = svc.Current.ActivePlayers[1].Color; // "#f87171"
+
+        // Act — assign player 1's colour to player 0
+        svc.SetPlayerColor(0, colorB);
+
+        // Assert — swap occurred
+        var players = svc.Current.ActivePlayers;
+        players[0].Color.Should().Be(colorB);
+        players[1].Color.Should().Be(colorA);
+
+        // Assert palette invariant: no duplicates among all 5 slots
+        var allColors = players.Select(p => p.Color).ToList();
+        allColors.Should().OnlyHaveUniqueItems();
+        allColors.Should().BeEquivalentTo(PlayerPalette.Colors);
+    }
+
+    // ── 19. SetPlayerColor: assigning the same colour is a no-op ────────────
+
+    [Fact]
+    public void SetPlayerColor_SameColor_DoesNothing()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(2);
+
+        string original = svc.Current.ActivePlayers[0].Color;
+
+        int eventCount = 0;
+        svc.OnStateChanged += () => eventCount++;
+
+        // Act — set the colour the player already holds
+        svc.SetPlayerColor(0, original);
+
+        // Assert — colour unchanged, no event fired
+        svc.Current.ActivePlayers[0].Color.Should().Be(original);
+        eventCount.Should().Be(0);
+    }
+
     // ── 18. Kugelschiff: 4-Pt tiles are worth double VP vs 2-Pt tiles ────────
 
     [Fact]

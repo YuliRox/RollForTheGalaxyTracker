@@ -35,8 +35,29 @@ public sealed class InMemoryGameStateService : IGameStateService
         // Only accept colours from the fixed palette; ignore unknown values silently.
         if (!PlayerPalette.Colors.Contains(color)) return;
 
-        lock (_lock) { PlayerAt(index).Color = color; }
-        NotifyChanged();
+        bool changed;
+        lock (_lock)
+        {
+            var target = PlayerAt(index);
+
+            // No-op: already has requested colour.
+            if (target.Color == color)
+                return;
+
+            // Swap: find any other slot that currently holds the requested colour.
+            var otherHolder = Current.AllPlayers
+                .FirstOrDefault(p => p.Index != index && p.Color == color);
+
+            string previousColor = target.Color;
+            target.Color = color;
+
+            if (otherHolder is not null)
+                otherHolder.Color = previousColor;
+
+            changed = true;
+        }
+
+        if (changed) NotifyChanged();
     }
 
     // ── Score adjustments ─────────────────────────────────────────────────────────
