@@ -14,17 +14,17 @@
 - [x] Reset setzt alle Stände auf 0, Namen/Farben bleiben erhalten
 - [x] Spieleranzahl erhöhen: neue Spieler mit Standardwerten
 - [x] Spieleranzahl verringern: Daten der entfernten Spieler bleiben erhalten
-- [ ] Führungsberechnung: Spieler mit höchstem VP erhält Führungs-Flag
-- [ ] Führungsberechnung: Gleichstand — alle Führenden erhalten Flag
-- [ ] Führungsberechnung: kein Führungs-Flag wenn VP = 0
-- [ ] VP-Pool: verbleibende Chips korrekt berechnet
-- [ ] VP-Pool: Warnstufe Normal/Warnung/Kritisch korrekt gesetzt
-- [ ] Tile-Leader: Spieler mit meisten Tiles wird korrekt ermittelt
-- [ ] Tile-Leader: Gleichstand — alle Führenden werden aufgelistet
-- [ ] Tile-Leader: Warnstufe Normal/Warnung/Kritisch korrekt gesetzt
-- [ ] Spielende-Trigger: 15 Tiles löst Spielende aus
-- [ ] Spielende-Trigger: leerer VP-Pool löst Spielende aus
-- [ ] Kugelschiff: 4-Punkt-Flächen werden mit Faktor 2 gewertet
+- [x] Führungsberechnung: Spieler mit höchstem VP erhält Führungs-Flag
+- [x] Führungsberechnung: Gleichstand — alle Führenden erhalten Flag
+- [x] Führungsberechnung: kein Führungs-Flag wenn VP = 0
+- [x] VP-Pool: verbleibende Chips korrekt berechnet
+- [x] VP-Pool: Warnstufe Normal/Warnung/Kritisch korrekt gesetzt
+- [x] Tile-Leader: Spieler mit meisten Tiles wird korrekt ermittelt
+- [x] Tile-Leader: Gleichstand — alle Führenden werden aufgelistet
+- [x] Tile-Leader: Warnstufe Normal/Warnung/Kritisch korrekt gesetzt
+- [x] Spielende-Trigger: 15 Tiles löst Spielende aus
+- [x] Spielende-Trigger: leerer VP-Pool löst Spielende aus
+- [x] Kugelschiff: 4-Punkt-Flächen werden mit Faktor 2 gewertet
 
 ## UI-Tests (Playwright)
 
