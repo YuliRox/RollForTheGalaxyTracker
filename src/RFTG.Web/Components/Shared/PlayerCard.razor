@@ -21,17 +21,22 @@
     @* Header row *@
     <div class="card-top">
         <div class="color-swatches">
+            @{ int colorIndex = 0; }
             @foreach (var c in PlayerPalette.Colors)
             {
+                var ci = colorIndex++;
                 <button class="swatch-btn @(c == player.Color ? "swatch-active" : "")"
                         style="background: @c"
                         aria-label="@c"
+                        data-testid="swatch-@(PlayerIndex)-@ci"
+                        data-active="@(c == player.Color ? "true" : "false")"
                         @onclick="@(() => State.SetPlayerColor(PlayerIndex, c))"></button>
             }
         </div>
         <input class="player-name"
                value="@player.Name"
                placeholder="Name"
+               data-testid="player-name-@PlayerIndex"
                @onchange="@(e => State.SetPlayerName(PlayerIndex, e.Value?.ToString() ?? player.Name))" />
     </div>
 

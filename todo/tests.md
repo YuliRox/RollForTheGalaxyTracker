@@ -44,12 +44,12 @@
 - [x] Spielende-Hinweis erscheint bei leerem VP-Pool
 - [x] Reset löscht alle Stände, Namen bleiben erhalten
 - [x] Änderung auf einem Client ist auf zweitem Client sichtbar (Echtzeit-Sync)
-- [ ] Spieleranzahl wechseln: neuer Spieler erscheint mit Standardwerten
-- [ ] Spieleranzahl verringern: Spieler verschwindet, Daten bei Erhöhung wieder da
-- [ ] Spielername inline editieren
-- [ ] Farbauswahl: nur definierte Spielfarben auswählbar
-- [ ] VP-Pool-Warnstufe wechselt bei kritischem Stand
-- [ ] Tile-Leader wechselt wenn anderer Spieler mehr Tiles hat
-- [ ] /display zeigt Spieler nach VP absteigend sortiert
-- [ ] /display aktualisiert sich live wenn Hauptansicht geändert wird
-- [ ] /display zeigt VP-Pool und Tile-Leader oben
+- [x] Spieleranzahl wechseln: neuer Spieler erscheint mit Standardwerten
+- [x] Spieleranzahl verringern: Spieler verschwindet, Daten bei Erhöhung wieder da
+- [x] Spielername inline editieren
+- [x] Farbauswahl: nur definierte Spielfarben auswählbar
+- [x] VP-Pool-Warnstufe wechselt bei kritischem Stand
+- [x] Tile-Leader wechselt wenn anderer Spieler mehr Tiles hat
+- [x] /display zeigt Spieler nach VP absteigend sortiert
+- [x] /display aktualisiert sich live wenn Hauptansicht geändert wird
+- [x] /display zeigt VP-Pool und Tile-Leader oben

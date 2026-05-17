@@ -25,23 +25,26 @@
         int maxVp = players.Count > 0 ? players.Max(p => p.Scores.TotalVp) : 0;
     }
 
-    <div class="display-top-panels">
+    <div class="display-top-panels" data-testid="display-top-panels">
         <VpPoolPanel />
         <TileLeaderPanel />
     </div>
 
     <div class="display-players">
+        @{ int sortedIdx = 0; }
         @foreach (var player in players)
         {
+            var si = sortedIdx++;
             var scores = player.Scores;
             var wc = scores.WorldCount;
             var tc = scores.TileTotal;
             bool leading = scores.TotalVp > 0 && scores.TotalVp >= maxVp;
 
-            <div class="display-card @(leading ? "leading" : "")" style="--accent: @player.Color">
+            <div class="display-card @(leading ? "leading" : "")" style="--accent: @player.Color"
+                 data-testid="display-player-@si">
                 <div class="display-lead-badge">★ FÜHRT</div>
                 <div class="display-card-left">
-                    <div class="display-player-name">@player.Name</div>
+                    <div class="display-player-name" data-testid="display-player-name-@si">@player.Name</div>
                     <div class="display-bar-row">
                         <div class="display-bar-count">@tc / 15</div>
                         <div class="bar-track">
@@ -60,7 +63,7 @@
                     </div>
                 </div>
                 <div class="display-card-right">
-                    <div class="display-total-vp">@scores.TotalVp</div>
+                    <div class="display-total-vp" data-testid="display-player-vp-@si">@scores.TotalVp</div>
                     <div class="display-vp-label">Gesamt-VP</div>
                 </div>
             </div>
