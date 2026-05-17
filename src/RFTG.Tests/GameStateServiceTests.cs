@@ -178,4 +178,259 @@ public class GameStateServiceTests
         // Assert
         fireCount.Should().Be(1);
     }
+
+    // ── 8. Leadership: player with highest VP is identified ──────────────────
+
+    [Fact]
+    public void Leading_PlayerWithHighestVp_IsIdentified()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3);
+
+        svc.AdjustScore(0, ScoreField.WorldVp, 10);
+        svc.AdjustScore(1, ScoreField.WorldVp, 7);
+        svc.AdjustScore(2, ScoreField.WorldVp, 5);
+
+        // Act
+        var players = svc.Current.ActivePlayers;
+        int maxVp = players.Max(p => p.Scores.TotalVp);
+
+        // Assert
+        maxVp.Should().Be(10);
+        players[0].Scores.TotalVp.Should().Be(maxVp);
+        players[1].Scores.TotalVp.Should().BeLessThan(maxVp);
+        players[2].Scores.TotalVp.Should().BeLessThan(maxVp);
+    }
+
+    // ── 9. Leadership: tied players all share max VP ─────────────────────────
+
+    [Fact]
+    public void Leading_TiedPlayers_AllShareMaxVp()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3);
+
+        svc.AdjustScore(0, ScoreField.WorldVp, 8);
+        svc.AdjustScore(1, ScoreField.WorldVp, 8);
+        svc.AdjustScore(2, ScoreField.WorldVp, 3);
+
+        // Act
+        var players = svc.Current.ActivePlayers;
+        int maxVp = players.Max(p => p.Scores.TotalVp);
+        var leaders = players.Where(p => p.Scores.TotalVp == maxVp).ToList();
+
+        // Assert
+        maxVp.Should().Be(8);
+        leaders.Should().HaveCount(2);
+        leaders.Should().Contain(players[0]);
+        leaders.Should().Contain(players[1]);
+    }
+
+    // ── 10. Leadership: no leader when all VP = 0 ────────────────────────────
+
+    [Fact]
+    public void Leading_NoLead_WhenAllVpZero()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3);
+        // No scores adjusted — all VP remain at 0
+
+        // Act
+        var players = svc.Current.ActivePlayers;
+        int maxVp = players.Max(p => p.Scores.TotalVp);
+        // A "leader" is only meaningful when max > 0
+        var leaders = maxVp > 0
+            ? players.Where(p => p.Scores.TotalVp == maxVp).ToList()
+            : [];
+
+        // Assert
+        maxVp.Should().Be(0);
+        leaders.Should().BeEmpty();
+    }
+
+    // ── 11. VP-Pool: remaining chips = total - collected ─────────────────────
+
+    [Fact]
+    public void VpChipPool_Remaining_IsTotalMinusCollected()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3); // total = 3 × 15 = 45
+
+        svc.AdjustScore(0, ScoreField.VpChips, 5);
+        svc.AdjustScore(1, ScoreField.VpChips, 4);
+        svc.AdjustScore(2, ScoreField.VpChips, 3); // collected = 12
+
+        // Act
+        var state = svc.Current;
+
+        // Assert
+        state.VpChipPoolTotal.Should().Be(45);
+        state.VpChipPoolRemaining.Should().Be(33); // 45 - 12 = 33
+    }
+
+    // ── 12. VP-Pool: warning levels Normal / Warnung / Kritisch ─────────────
+
+    [Fact]
+    public void VpChipPool_WarningLevel_Normal_Warning_Critical()
+    {
+        // Helper: classify remaining fraction into a bucket
+        static string Bucket(int remaining, int total)
+        {
+            double fraction = (double)remaining / total;
+            if (fraction <= 0.20) return "Kritisch";
+            if (fraction <= 0.40) return "Warnung";
+            return "Normal";
+        }
+
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3); // total = 45
+
+        // Case A: 18 collected → remaining 27 → 60% → Normal
+        svc.AdjustScore(0, ScoreField.VpChips, 18);
+        Bucket(svc.Current.VpChipPoolRemaining, svc.Current.VpChipPoolTotal).Should().Be("Normal");
+
+        // Case B: 30 collected → remaining 15 → 33% → Warnung
+        svc.AdjustScore(0, ScoreField.VpChips, 12); // 18+12=30
+        Bucket(svc.Current.VpChipPoolRemaining, svc.Current.VpChipPoolTotal).Should().Be("Warnung");
+
+        // Case C: 36 collected → remaining 9 → 20% → Kritisch
+        svc.AdjustScore(0, ScoreField.VpChips, 6); // 30+6=36
+        Bucket(svc.Current.VpChipPoolRemaining, svc.Current.VpChipPoolTotal).Should().Be("Kritisch");
+    }
+
+    // ── 13. Tile leader: player with most tiles is identified ────────────────
+
+    [Fact]
+    public void TileLeader_PlayerWithMostTiles_IsIdentified()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3);
+
+        for (int i = 0; i < 6; i++) svc.AdjustScore(0, ScoreField.WorldCount, 1);
+        for (int i = 0; i < 3; i++) svc.AdjustScore(0, ScoreField.DevCount, 1); // p0: 9
+        for (int i = 0; i < 4; i++) svc.AdjustScore(1, ScoreField.WorldCount, 1); // p1: 4
+        for (int i = 0; i < 2; i++) svc.AdjustScore(2, ScoreField.DevCount, 1);  // p2: 2
+
+        // Act
+        var players = svc.Current.ActivePlayers;
+        int maxTiles = players.Max(p => p.Scores.TileTotal);
+
+        // Assert
+        maxTiles.Should().Be(9);
+        players[0].Scores.TileTotal.Should().Be(maxTiles);
+        players[1].Scores.TileTotal.Should().BeLessThan(maxTiles);
+        players[2].Scores.TileTotal.Should().BeLessThan(maxTiles);
+    }
+
+    // ── 14. Tile leader: tied players are all returned ───────────────────────
+
+    [Fact]
+    public void TileLeader_Tied_AllLeadersReturned()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(3);
+
+        for (int i = 0; i < 5; i++) svc.AdjustScore(0, ScoreField.WorldCount, 1); // p0: 5
+        for (int i = 0; i < 5; i++) svc.AdjustScore(1, ScoreField.DevCount, 1);   // p1: 5
+        for (int i = 0; i < 2; i++) svc.AdjustScore(2, ScoreField.WorldCount, 1); // p2: 2
+
+        // Act
+        var players = svc.Current.ActivePlayers;
+        int maxTiles = players.Max(p => p.Scores.TileTotal);
+        var tileLeaders = players.Where(p => p.Scores.TileTotal == maxTiles).ToList();
+
+        // Assert
+        maxTiles.Should().Be(5);
+        tileLeaders.Should().HaveCount(2);
+        tileLeaders.Should().Contain(players[0]);
+        tileLeaders.Should().Contain(players[1]);
+    }
+
+    // ── 15. Tile leader: warning levels Normal / Warnung / Kritisch ──────────
+
+    [Fact]
+    public void TileLeader_WarningLevels()
+    {
+        // Helper: classify tile count into a bucket
+        static string TileBucket(int tiles)
+        {
+            if (tiles >= 13) return "Kritisch";
+            if (tiles >= 10) return "Warnung";
+            return "Normal";
+        }
+
+        // Assert threshold buckets directly
+        TileBucket(5).Should().Be("Normal");
+        TileBucket(11).Should().Be("Warnung");
+        TileBucket(13).Should().Be("Kritisch");
+    }
+
+    // ── 16. End-of-game: triggers when any player reaches 15 tiles ───────────
+
+    [Fact]
+    public void EndOfGame_Triggers_WhenAnyPlayerReaches15Tiles()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(2);
+
+        // Act
+        for (int i = 0; i < 10; i++) svc.AdjustScore(0, ScoreField.WorldCount, 1);
+        for (int i = 0; i < 5; i++) svc.AdjustScore(0, ScoreField.DevCount, 1); // p0: 15
+
+        // Assert
+        svc.Current.ActivePlayers[0].Scores.TileTotal.Should().Be(15);
+        svc.Current.EndOfGameTriggered.Should().BeTrue();
+    }
+
+    // ── 17. End-of-game: triggers when VP chip pool is empty ─────────────────
+
+    [Fact]
+    public void EndOfGame_Triggers_WhenVpChipPoolEmpty()
+    {
+        // Arrange
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(2); // total = 2 × 15 = 30
+
+        // Act — drain pool across two players (15 + 15 = 30)
+        for (int i = 0; i < 15; i++) svc.AdjustScore(0, ScoreField.VpChips, 1);
+        for (int i = 0; i < 15; i++) svc.AdjustScore(1, ScoreField.VpChips, 1);
+
+        // Assert
+        svc.Current.VpChipPoolRemaining.Should().Be(0);
+        svc.Current.EndOfGameTriggered.Should().BeTrue();
+    }
+
+    // ── 18. Kugelschiff: 4-Pt tiles are worth double VP vs 2-Pt tiles ────────
+
+    [Fact]
+    public void Kugelschiff_4PtFlachen_AreWorthDoubleVp()
+    {
+        // Arrange — baseline player with no Settler tiles
+        var svc = new InMemoryGameStateService();
+        svc.SetPlayerCount(2);
+        int baselineVp = svc.Current.ActivePlayers[0].Scores.TotalVp;
+
+        // Act A — set Settler4Pt = 3 → contributes 3 × 2 = 6 VP
+        svc.AdjustScore(0, ScoreField.Settler4Pt, 3);
+        int vpWith4Pt = svc.Current.ActivePlayers[0].Scores.TotalVp;
+
+        // Assert A — 6 more VP than baseline
+        (vpWith4Pt - baselineVp).Should().Be(6);
+
+        // Act B — reset and set Settler2Pt = 3 → contributes 3 × 1 = 3 VP
+        svc.Reset();
+        svc.AdjustScore(0, ScoreField.Settler2Pt, 3);
+        int vpWith2Pt = svc.Current.ActivePlayers[0].Scores.TotalVp;
+
+        // Assert B — 3 more VP than baseline; ratio 4Pt:2Pt = 2:1
+        (vpWith2Pt - baselineVp).Should().Be(3);
+        (vpWith4Pt - baselineVp).Should().Be((vpWith2Pt - baselineVp) * 2);
+    }
 }

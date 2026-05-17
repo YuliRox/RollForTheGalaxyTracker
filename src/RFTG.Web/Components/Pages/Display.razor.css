@@ -181,8 +181,8 @@
 }
 
 .bar-seg.d {
-    background: var(--accent);
-    box-shadow: 0 0 3px var(--accent);
+    background: #a78bfa;
+    box-shadow: 0 0 3px #a78bfa;
 }
 
 .bar-seg.max {

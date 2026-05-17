@@ -1,6 +1,16 @@
 namespace RFTG.Web.State;
 
 /// <summary>
+/// The fixed palette of player accent colours available in the physical game.
+/// All five entries match the default colours assigned to players 1–5.
+/// </summary>
+public static class PlayerPalette
+{
+    public static readonly IReadOnlyList<string> Colors =
+        ["#22d3ee", "#f87171", "#4ade80", "#f59e0b", "#c084fc"];
+}
+
+/// <summary>
 /// All mutable score fields for a single player.
 /// </summary>
 public sealed class PlayerScores
@@ -59,14 +69,11 @@ public sealed class Player
     {
         Index = index;
         Name = $"Spieler {index + 1}";
-        Color = DefaultColors[index % DefaultColors.Length];
+        Color = DefaultColors[index % DefaultColors.Count];
     }
 
-    /// <summary>Default colour palette (cyan, red, green, amber, purple).</summary>
-    public static readonly string[] DefaultColors =
-    [
-        "#22d3ee", "#f87171", "#4ade80", "#f59e0b", "#c084fc"
-    ];
+    /// <summary>Default colour palette — mirrors <see cref="PlayerPalette.Colors"/>.</summary>
+    public static readonly IReadOnlyList<string> DefaultColors = PlayerPalette.Colors;
 }
 
 /// <summary>

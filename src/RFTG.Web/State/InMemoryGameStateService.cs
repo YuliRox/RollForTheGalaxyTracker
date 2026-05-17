@@ -32,6 +32,9 @@ public sealed class InMemoryGameStateService : IGameStateService
 
     public void SetPlayerColor(int index, string color)
     {
+        // Only accept colours from the fixed palette; ignore unknown values silently.
+        if (!PlayerPalette.Colors.Contains(color)) return;
+
         lock (_lock) { PlayerAt(index).Color = color; }
         NotifyChanged();
     }

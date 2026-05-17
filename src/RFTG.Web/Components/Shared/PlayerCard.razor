@@ -20,9 +20,14 @@
 
     @* Header row *@
     <div class="card-top">
-        <div class="color-swatch">
-            <input type="color" value="@player.Color"
-                   @oninput="@(e => State.SetPlayerColor(PlayerIndex, e.Value?.ToString() ?? player.Color))" />
+        <div class="color-swatches">
+            @foreach (var c in PlayerPalette.Colors)
+            {
+                <button class="swatch-btn @(c == player.Color ? "swatch-active" : "")"
+                        style="background: @c"
+                        aria-label="@c"
+                        @onclick="@(() => State.SetPlayerColor(PlayerIndex, c))"></button>
+            }
         </div>
         <input class="player-name"
                value="@player.Name"
