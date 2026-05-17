@@ -26,6 +26,9 @@
     private double BarWidthPercent =>
         Total > 0 ? Math.Max(0, Math.Min(100, Fraction * 100)) : 0;
 
+    // Snapshot: (remaining, colorClass) — only re-render when either changes.
+    private (int Remaining, string ColorClass)? _snapshot;
+
     protected override void OnInitialized()
     {
         GameStateService.OnStateChanged += HandleStateChanged;
@@ -33,6 +36,9 @@
 
     private void HandleStateChanged()
     {
+        var next = (Remaining, ColorClass);
+        if (_snapshot == next) return;
+        _snapshot = next;
         InvokeAsync(StateHasChanged);
     }
 

@@ -39,6 +39,9 @@
     private double BarWidthPercent =>
         Math.Max(0, Math.Min(100, LeaderTiles / 15.0 * 100));
 
+    // Snapshot: (leaderTiles, leaderNames, colorClass) — only re-render when any changes.
+    private (int LeaderTiles, string LeaderNames, string ColorClass)? _snapshot;
+
     protected override void OnInitialized()
     {
         GameStateService.OnStateChanged += HandleStateChanged;
@@ -46,6 +49,9 @@
 
     private void HandleStateChanged()
     {
+        var next = (LeaderTiles, LeaderNames, ColorClass);
+        if (_snapshot == next) return;
+        _snapshot = next;
         InvokeAsync(StateHasChanged);
     }
 

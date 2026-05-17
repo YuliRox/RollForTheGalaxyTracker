@@ -163,12 +163,31 @@
 @code {
     [Parameter, EditorRequired] public int PlayerIndex { get; set; }
 
+    // Snapshot: player scores tuple + IsLeading — skip re-render when nothing visible changed.
+    private (int WorldCount, int WorldVp, int WorldBonusVp,
+             int DevCount,   int DevVp,   int DevBonusVp,
+             int VpChips, int Goals, int Settler2Pt, int Settler4Pt,
+             bool IsLeading, string Name, string Color)? _snapshot;
+
     protected override void OnInitialized()
     {
         State.OnStateChanged += HandleChanged;
     }
 
-    private void HandleChanged() => InvokeAsync(StateHasChanged);
+    private void HandleChanged()
+    {
+        var players = State.Current.ActivePlayers;
+        if (PlayerIndex < 0 || PlayerIndex >= players.Count) return;
+        var s = players[PlayerIndex].Scores;
+        var p = players[PlayerIndex];
+        var next = (s.WorldCount, s.WorldVp, s.WorldBonusVp,
+                    s.DevCount,   s.DevVp,   s.DevBonusVp,
+                    s.VpChips, s.Goals, s.Settler2Pt, s.Settler4Pt,
+                    IsLeading, p.Name, p.Color);
+        if (_snapshot == next) return;
+        _snapshot = next;
+        InvokeAsync(StateHasChanged);
+    }
 
     public void Dispose()
     {
