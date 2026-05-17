@@ -1,0 +1,103 @@
+<div id="stars"></div>
+
+<style>
+    #stars {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    @@keyframes twinkle {
+        from { opacity: var(--o); }
+        to   { opacity: calc(var(--o) * 0.15); }
+    }
+
+    #stars::before,
+    #stars::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+    }
+
+    /* Layer 1 – small stars */
+    #stars::before {
+        background-image:
+            radial-gradient(1px 1px at  4%  8%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 12% 15%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 20%  3%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 28% 22%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 36%  9%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 44% 17%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 52%  5%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 60% 25%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 68% 12%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 76%  1%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 84% 19%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 92%  7%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at  7% 35%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 15% 42%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 23% 30%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 31% 48%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 39% 38%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 47% 55%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 55% 33%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 63% 46%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 71% 28%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 79% 51%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 87% 40%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 95% 62%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at  2% 65%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 10% 72%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 18% 58%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 26% 78%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 34% 68%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 42% 85%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 50% 73%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 58% 90%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 66% 77%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 74% 63%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 82% 82%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 90% 70%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 98% 88%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at  5% 93%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 13% 97%, #c8d8f0 0%, transparent 100%),
+            radial-gradient(1px 1px at 21% 87%, #c8d8f0 0%, transparent 100%);
+        --o: 0.7;
+        animation: twinkle 3.1s ease-in-out infinite alternate;
+    }
+
+    /* Layer 2 – brighter/slightly larger stars with different phase */
+    #stars::after {
+        background-image:
+            radial-gradient(1.5px 1.5px at  9%  4%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 17% 11%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 33% 16%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 41% 29%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 57%  2%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 65% 20%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 73% 36%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 81%  6%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 89% 24%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 97% 14%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at  3% 44%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 25% 52%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 49% 43%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 61% 59%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 77% 47%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 93% 55%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at  8% 74%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 29% 66%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 45% 80%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 69% 69%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 85% 91%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(2px 2px    at 53% 96%, #ffe87c 0%, transparent 100%),
+            radial-gradient(2px 2px    at 37% 83%, #ffe87c 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 11% 89%, #e8f0ff 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 91% 78%, #e8f0ff 0%, transparent 100%);
+        --o: 0.9;
+        animation: twinkle 4.7s ease-in-out 1.3s infinite alternate;
+    }
+</style>
