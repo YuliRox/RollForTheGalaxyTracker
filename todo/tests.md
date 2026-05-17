@@ -3,6 +3,10 @@
 ## Aufräumen
 - [x] WeatherForecast-Integrationstest entfernen
 
+## Testinfrastruktur
+- [ ] AwesomeAssertions NuGet-Paket hinzufügen
+- [ ] Alle bestehenden Tests auf AwesomeAssertions + AAA-Pattern umschreiben
+
 ## Unit-Tests (GameStateService)
 - [x] VP-Berechnung für alle Felder korrekt
 - [x] Tile-Limit-Validierung: worldCount + devCount > 15 wird verhindert
@@ -10,6 +14,17 @@
 - [x] Reset setzt alle Stände auf 0, Namen/Farben bleiben erhalten
 - [x] Spieleranzahl erhöhen: neue Spieler mit Standardwerten
 - [x] Spieleranzahl verringern: Daten der entfernten Spieler bleiben erhalten
+- [ ] Führungsberechnung: Spieler mit höchstem VP erhält Führungs-Flag
+- [ ] Führungsberechnung: Gleichstand — alle Führenden erhalten Flag
+- [ ] Führungsberechnung: kein Führungs-Flag wenn VP = 0
+- [ ] VP-Pool: verbleibende Chips korrekt berechnet
+- [ ] VP-Pool: Warnstufe Normal/Warnung/Kritisch korrekt gesetzt
+- [ ] Tile-Leader: Spieler mit meisten Tiles wird korrekt ermittelt
+- [ ] Tile-Leader: Gleichstand — alle Führenden werden aufgelistet
+- [ ] Tile-Leader: Warnstufe Normal/Warnung/Kritisch korrekt gesetzt
+- [ ] Spielende-Trigger: 15 Tiles löst Spielende aus
+- [ ] Spielende-Trigger: leerer VP-Pool löst Spielende aus
+- [ ] Kugelschiff: 4-Punkt-Flächen werden mit Faktor 2 gewertet
 
 ## UI-Tests (Playwright)
 
@@ -22,3 +37,12 @@
 - [x] Spielende-Hinweis erscheint bei leerem VP-Pool
 - [x] Reset löscht alle Stände, Namen bleiben erhalten
 - [x] Änderung auf einem Client ist auf zweitem Client sichtbar (Echtzeit-Sync)
+- [ ] Spieleranzahl wechseln: neuer Spieler erscheint mit Standardwerten
+- [ ] Spieleranzahl verringern: Spieler verschwindet, Daten bei Erhöhung wieder da
+- [ ] Spielername inline editieren
+- [ ] Farbauswahl: nur definierte Spielfarben auswählbar
+- [ ] VP-Pool-Warnstufe wechselt bei kritischem Stand
+- [ ] Tile-Leader wechselt wenn anderer Spieler mehr Tiles hat
+- [ ] /display zeigt Spieler nach VP absteigend sortiert
+- [ ] /display aktualisiert sich live wenn Hauptansicht geändert wird
+- [ ] /display zeigt VP-Pool und Tile-Leader oben
