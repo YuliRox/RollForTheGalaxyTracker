@@ -6,6 +6,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.JavaScript" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\RFTG.ApiService\RFTG.ApiService.csproj" />
     <ProjectReference Include="..\RFTG.Web\RFTG.Web.csproj" />
   </ItemGroup>

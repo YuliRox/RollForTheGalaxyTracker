@@ -31,10 +31,11 @@
 > Tests authored; run with `npx playwright test` against a running Aspire AppHost (see tests/playwright/README.md). End-to-end runs are not automated in CI yet.
 
 ### Aspire-Integration
-- [ ] Playwright-Projekt per `AddNpmApp` + `WithExplicitStart()` im AppHost registrieren
-- [ ] `WithReference(webfrontend)` setzen damit Aspire die Frontend-URL als Umgebungsvariable injiziert
-- [ ] `playwright.config.ts` auf Aspire-URL-Variable (`services__webfrontend__http__0`) umstellen statt hardcodierter URL
-- [ ] `WithPlaywrightRepeatCommand()` für wiederholbares Ausführen aus dem Dashboard
+- [x] Playwright-Projekt per `AddNpmApp` + `WithExplicitStart()` im AppHost registrieren
+- [x] `WithReference(webfrontend)` setzen damit Aspire die Frontend-URL als Umgebungsvariable injiziert
+- [x] `playwright.config.ts` auf Aspire-URL-Variable (`services__webfrontend__http__0`) umstellen statt hardcodierter URL
+> Note: `WithCommand` in Aspire 13.3 requires a full `ExecuteCommandCallback` and offers no built-in "restart self" shortcut. The Aspire dashboard already shows a **Restart** button for any resource with `WithExplicitStart()`, which covers the repeat-run use case without a custom command.
+- [~] `WithPlaywrightRepeatCommand()` für wiederholbares Ausführen aus dem Dashboard
 
 - [x] Playwright-Projekt einrichten
 - [x] Spieler-VP ändert sich nach Counter-Klick
