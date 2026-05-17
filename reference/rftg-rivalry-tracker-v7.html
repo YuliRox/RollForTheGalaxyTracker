@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roll for the Galaxy – Rivalry Punkte-Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#06080f; --panel:#0c1120; --border:#1a2540; --glow:#4fa3ff; --star:#ffe87c; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ background:var(--bg); color:#c8d8f0; font-family:'Exo 2',sans-serif; min-height:100vh; overflow-x:hidden; }
+#stars{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.star{ position:absolute; background:#fff; border-radius:50%; animation:twinkle var(--d,3s) infinite alternate; opacity:var(--o,.4); }
+@keyframes twinkle{ from{opacity:var(--o,.4)} to{opacity:calc(var(--o,.4)*.15)} }
+.wrapper{ position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:24px 14px 60px; }
+
+/* header */
+header{ display:flex; align-items:center; justify-content:center; margin-bottom:28px; position:relative; }
+.header-center{ text-align:center; }
+header h1{ font-family:'Orbitron',sans-serif; font-size:clamp(1rem,4vw,1.8rem); font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:#fff; text-shadow:0 0 18px var(--glow),0 0 40px rgba(79,163,255,.4); }
+header .sub{ font-size:.75rem; letter-spacing:.22em; color:#5a7aa8; text-transform:uppercase; margin-top:4px; }
+
+/* player count switcher */
+.player-switcher{ position:absolute; right:0; top:0; display:flex; align-items:center; gap:6px; }
+.ps-label{ font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#3a5878; }
+.ps-btns{ display:flex; gap:3px; }
+.ps-btn{ font-family:'Orbitron',sans-serif; font-size:.68rem; font-weight:700; width:28px; height:28px; border-radius:6px; border:1px solid var(--border); background:#0d1626; color:#4a6080; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .15s; }
+.ps-btn.active{ background:var(--glow); color:#000; border-color:var(--glow); box-shadow:0 0 8px var(--glow); }
+.ps-btn:hover:not(.active){ border-color:var(--glow); color:var(--glow); }
+
+/* player grid — columns set dynamically via JS */
+.players{ display:grid; gap:12px; }
+@media(max-width:640px){ .players{ grid-template-columns:1fr !important; } }
+
+.card{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 12px 16px; position:relative; overflow:hidden; }
+.card::before{ content:''; position:absolute; top:0;left:0;right:0; height:3px; background:var(--accent); box-shadow:0 0 12px var(--accent); }
+.card-top{ display:flex; align-items:center; gap:7px; margin-bottom:12px; }
+.color-swatch{ width:22px; height:22px; border-radius:50%; background:var(--accent); box-shadow:0 0 6px var(--accent); flex-shrink:0; border:2px solid rgba(255,255,255,.15); position:relative; cursor:pointer; }
+.color-swatch input[type=color]{ position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; padding:0; border:none; }
+.player-name{ font-family:'Orbitron',sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.06em; color:#fff; background:transparent; border:none; border-bottom:1px solid var(--border); flex:1; padding:2px 0; outline:none; min-width:0; }
+.player-name:focus{ border-bottom-color:var(--accent); }
+.total-vp{ text-align:center; margin-bottom:14px; }
+.total-vp .number{ font-family:'Orbitron',sans-serif; font-size:2.8rem; font-weight:900; color:var(--accent); text-shadow:0 0 18px var(--accent); line-height:1; }
+.total-vp .label{ font-size:.62rem; letter-spacing:.2em; color:#4a6080; text-transform:uppercase; }
+.lead-badge{ position:absolute; top:9px; right:9px; font-family:'Orbitron',sans-serif; font-size:.5rem; letter-spacing:.12em; text-transform:uppercase; background:var(--star); color:#000; padding:2px 6px; border-radius:99px; opacity:0; transition:opacity .3s; }
+.card.leading .lead-badge{ opacity:1; }
+.div{ border-bottom:1px solid #0f1a2e; margin:2px 0; }
+.sec-head{ font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:#3a5878; padding:7px 0 2px; }
+
+/* tile bar */
+.total-bar-row{ padding:4px 0 10px; }
+.total-bar-label{ display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+.total-bar-txt{ font-size:.65rem; color:#4a6080; }
+.total-bar-count{ font-family:'Orbitron',sans-serif; font-size:.75rem; font-weight:700; color:var(--accent); }
+.bar-track{ display:flex; gap:2px; }
+.bar-seg{ flex:1; height:6px; border-radius:3px; background:#0f1a2e; transition:background .15s; }
+.bar-seg.w{ background:#38bdf8; box-shadow:0 0 3px #38bdf8; }
+.bar-seg.d{ background:var(--accent); box-shadow:0 0 3px var(--accent); }
+.bar-seg.max{ background:#c0392b; box-shadow:0 0 5px #c0392b; }
+
+/* rows */
+.tile-section{ padding:4px 0 6px; }
+.trow{ display:flex; align-items:center; gap:5px; padding:3px 0; }
+.trow-label{ font-size:.67rem; color:#7090b0; width:62px; flex-shrink:0; }
+.srow{ display:flex; align-items:center; gap:5px; padding:5px 0; border-bottom:1px solid #0a1422; }
+.srow:last-child{ border-bottom:none; }
+.slabel{ font-size:.68rem; color:#7090b0; flex:1; min-width:0; }
+.vp-note{ font-size:.58rem; color:#4a9060; margin-left:3px; }
+
+/* counter — shared by all rows now */
+.ctr{ display:flex; align-items:center; gap:2px; flex-shrink:0; }
+.btn{ width:24px; height:24px; border-radius:5px; border:1px solid var(--border); background:#0d1626; color:#8ab0d8; font-size:.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .1s,color .1s,box-shadow .1s; flex-shrink:0; }
+.btn:hover{ background:var(--accent); color:#000; box-shadow:0 0 7px var(--accent); }
+.val{ font-family:'Orbitron',sans-serif; font-size:.8rem; font-weight:700; width:26px; text-align:center; color:#dce8f8; }
+
+.import-btn{ font-family:'Orbitron',sans-serif; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; background:transparent; border:1px solid var(--border); color:#3a5878; padding:4px 10px; border-radius:6px; cursor:pointer; transition:all .2s; width:100%; margin-top:10px; }
+.import-btn:hover{ border-color:var(--accent); color:var(--accent); box-shadow:0 0 8px var(--accent); }
+
+.modal-bg{ display:none; position:fixed; inset:0; background:rgba(6,8,15,.88); z-index:200; align-items:center; justify-content:center; padding:16px; }
+.modal-bg.open{ display:flex; }
+.modal{ background:#0d1728; border:1px solid #1a2f50; border-radius:14px; padding:20px; width:100%; max-width:460px; }
+.modal h3{ font-family:'Orbitron',sans-serif; font-size:.8rem; letter-spacing:.15em; text-transform:uppercase; color:#fff; margin-bottom:8px; }
+.modal .hint{ font-size:.67rem; color:#4a6080; margin-bottom:10px; line-height:1.6; }
+.modal .hint code{ background:#0a1020; border:1px solid #1a2540; border-radius:4px; padding:1px 5px; color:#7ab0d8; font-size:.63rem; }
+.modal textarea{ width:100%; height:150px; background:#080f1c; border:1px solid #1a2540; border-radius:8px; color:#c8d8f0; font-family:'Exo 2',sans-serif; font-size:.75rem; padding:10px; outline:none; resize:vertical; }
+.modal textarea:focus{ border-color:var(--glow); }
+.modal-err{ font-size:.68rem; color:#e74c3c; margin-top:6px; min-height:1em; }
+.modal-btns{ display:flex; gap:8px; margin-top:12px; }
+.modal-ok{ font-family:'Orbitron',sans-serif; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; background:var(--glow); color:#000; border:none; padding:8px 18px; border-radius:7px; cursor:pointer; font-weight:700; flex:1; }
+.modal-cancel{ font-family:'Orbitron',sans-serif; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; background:transparent; border:1px solid #1a2540; color:#4a6080; padding:8px 18px; border-radius:7px; cursor:pointer; }
+.modal-cancel:hover{ border-color:#e74c3c; color:#e74c3c; }
+
+.reset-row{ margin-top:22px; text-align:center; }
+
+/* VP pool panel */
+#vp-pool-panel{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:16px; }
+.vpp-inner{ display:flex; align-items:center; gap:16px; }
+.vpp-left{ flex-shrink:0; }
+.vpp-title{ font-family:'Orbitron',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.1em; color:#fff; }
+.vpp-sub{ font-size:.6rem; color:#3a5878; letter-spacing:.1em; margin-top:2px; }
+.vpp-mid{ flex:1; }
+.vpp-bar-wrap{ height:10px; background:#0a1422; border-radius:5px; overflow:hidden; margin-bottom:4px; }
+.vpp-bar{ height:100%; border-radius:5px; background:var(--glow); box-shadow:0 0 8px var(--glow); transition:width .4s ease, background .4s; }
+.vpp-bar.warn{ background:#f59e0b; box-shadow:0 0 8px #f59e0b; }
+.vpp-bar.danger{ background:#e74c3c; box-shadow:0 0 8px #e74c3c; }
+.vpp-numbers{ display:flex; justify-content:space-between; }
+.vpp-right{ flex-shrink:0; text-align:center; min-width:48px; }
+.vpp-remain{ font-family:'Orbitron',sans-serif; font-size:1.8rem; font-weight:900; color:var(--glow); text-shadow:0 0 12px var(--glow); line-height:1; transition:color .3s; }
+.vpp-remain.warn{ color:#f59e0b; text-shadow:0 0 12px #f59e0b; }
+.vpp-remain.danger{ color:#e74c3c; text-shadow:0 0 12px #e74c3c; }
+.vpp-remain-label{ font-size:.58rem; letter-spacing:.15em; text-transform:uppercase; color:#3a5878; }
+.vpp-divider{ border-top:1px solid #0f1a2e; margin:10px 0 8px; }
+.vpp-tile-bar{ height:100%; border-radius:5px; background:#4ade80; box-shadow:0 0 8px #4ade80; transition:width .4s ease, background .4s; }
+.vpp-tile-bar.warn{ background:#f59e0b; box-shadow:0 0 8px #f59e0b; }
+.vpp-tile-bar.danger{ background:#e74c3c; box-shadow:0 0 8px #e74c3c; }
+
+/* right-align all counter+input rows */
+.trow{ justify-content:space-between; }
+.srow{ justify-content:space-between; }
+.reset-btn{ font-family:'Orbitron',sans-serif; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; background:transparent; border:1px solid #1a2540; color:#3a5870; padding:8px 22px; border-radius:8px; cursor:pointer; transition:all .2s; }
+.reset-btn:hover{ border-color:#c0392b; color:#e74c3c; box-shadow:0 0 10px rgba(231,76,60,.3); }
+#wb{ display:none; position:fixed; inset:0; background:rgba(6,8,15,.93); z-index:100; align-items:center; justify-content:center; flex-direction:column; gap:12px; }
+#wb.show{ display:flex; }
+#wb h2{ font-family:'Orbitron',sans-serif; font-size:clamp(1.3rem,6vw,2.6rem); font-weight:900; color:var(--star); text-shadow:0 0 30px var(--star); text-align:center; letter-spacing:.1em; }
+#wb p{ color:#8ab0d8; font-size:.88rem; }
+#wbc{ margin-top:10px; font-family:'Orbitron',sans-serif; font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; background:var(--star); color:#000; border:none; padding:10px 28px; border-radius:10px; cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="wb">
+  <div style="font-size:2.4rem">🏆</div>
+  <h2 id="wt"></h2><p id="ws"></p>
+  <button id="wbc">Weiterspielen</button>
+</div>
+
+<div class="modal-bg" id="importModal">
+  <div class="modal">
+    <h3>📋 Spielstand importieren</h3>
+    <div class="hint">
+      <b>Count</b> = Anzahl Tiles (Balken &amp; Spielende), <b>VP</b> = Summe aufgedruckter Punkte.<br><br>
+      <code>{ "name": "Anna", "worldCount": 4, "worldVP": 9, "worldBonus": 2, "devCount": 3, "devVP": 8, "devBonus": 6, "vp": 11, "goals": 2, "orb2": 2, "orb4": 1 }</code>
+    </div>
+    <textarea id="importTA" placeholder='{ "worldCount": 4, "worldVP": 9, "devCount": 3, "devVP": 8, "vp": 11 }'></textarea>
+    <div class="modal-err" id="importErr"></div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeImport()">Abbrechen</button>
+      <button class="modal-ok" onclick="doImport()">Importieren</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="header-center">
+      <h1>Roll for the Galaxy</h1>
+      <div class="sub" id="sub-label">Rivalry &nbsp;·&nbsp; Punkte-Tracker</div>
+    </div>
+    <div class="player-switcher">
+      <span class="ps-label">Spieler</span>
+      <div class="ps-btns">
+        <button class="ps-btn" onclick="setPlayerCount(3)">3</button>
+        <button class="ps-btn" onclick="setPlayerCount(4)">4</button>
+        <button class="ps-btn" onclick="setPlayerCount(5)">5</button>
+      </div>
+    </div>
+  </header>
+  <!-- VP pool panel -->
+  <div id="vp-pool-panel">
+    <div class="vpp-inner">
+      <div class="vpp-left">
+        <div class="vpp-title">🏦 VP-Chip-Pool</div>
+        <div class="vpp-sub" id="vpp-sub">15 VP × Spieler</div>
+      </div>
+      <div class="vpp-mid">
+        <div class="vpp-bar-wrap"><div class="vpp-bar" id="vpp-bar"></div></div>
+        <div class="vpp-numbers">
+          <span id="vpp-used-lbl" style="font-size:.6rem;color:#4a6080">verbraucht</span>
+          <span id="vpp-remain-lbl" style="font-size:.6rem;color:#4a6080">verbleibend</span>
+        </div>
+      </div>
+      <div class="vpp-right">
+        <div class="vpp-remain" id="vpp-remain">—</div>
+        <div class="vpp-remain-label">übrig</div>
+      </div>
+    </div>
+    <div class="vpp-divider"></div>
+    <div class="vpp-inner">
+      <div class="vpp-left">
+        <div class="vpp-title">🪐 Tiles</div>
+        <div class="vpp-sub" id="vpp-tile-leader-name">—</div>
+      </div>
+      <div class="vpp-mid">
+        <div class="vpp-bar-wrap"><div class="vpp-tile-bar" id="vpp-tile-bar"></div></div>
+        <div class="vpp-numbers">
+          <span style="font-size:.6rem;color:#4a6080">meiste Tiles</span>
+          <span style="font-size:.6rem;color:#4a6080">Spielende bei 15</span>
+        </div>
+      </div>
+      <div class="vpp-right">
+        <div class="vpp-remain" id="vpp-tile-count">—</div>
+        <div class="vpp-remain-label">Tiles</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="players" id="players"></div>
+  <div class="reset-row"><button class="reset-btn" onclick="resetGame()">↺ &nbsp;Spiel zurücksetzen</button></div>
+</div>
+
+<script>
+const SK='rftg_v7';
+const DC=['#22d3ee','#f87171','#4ade80','#f59e0b','#c084fc'];
+
+function empty(){
+  return { worldCount:0, worldVP:0, worldBonus:0, devCount:0, devVP:0, devBonus:0, vp:0, goals:0, orb2:0, orb4:0 };
+}
+function tileTotal(p){ return (p.scores.worldCount||0)+(p.scores.devCount||0); }
+function total(p){
+  const s=p.scores;
+  return (s.worldVP||0)+(s.worldBonus||0)+(s.devVP||0)+(s.devBonus||0)
+        +(s.vp||0)+(s.goals||0)+(s.orb2||0)+(s.orb4||0)*2;
+}
+function makePlayer(i){
+  return { name:'Spieler '+(i+1), color:DC[i]||DC[0], scores:empty() };
+}
+function initState(n){
+  n=n||3;
+  return { playerCount:n, players:Array.from({length:n},(_,i)=>makePlayer(i)) };
+}
+
+let state=(function(){
+  try{
+    const raw=localStorage.getItem(SK);
+    if(!raw) return initState(3);
+    const s=JSON.parse(raw);
+    if(!s.players) return initState(3);
+    if(!s.playerCount) s.playerCount=s.players.length||3;
+    // ensure exactly playerCount players exist
+    while(s.players.length<s.playerCount) s.players.push(makePlayer(s.players.length));
+    s.players=s.players.slice(0,s.playerCount);
+    s.players.forEach((p,i)=>{
+      if(!p.scores) p.scores=empty();
+      const e=empty();
+      Object.keys(e).forEach(k=>{ if(p.scores[k]===undefined) p.scores[k]=e[k]; });
+      if(!p.color) p.color=DC[i]||DC[0];
+      if(!p.name)  p.name='Spieler '+(i+1);
+    });
+    return s;
+  }catch(e){ return initState(3); }
+})();
+
+function save(){ try{ localStorage.setItem(SK,JSON.stringify(state)); }catch(e){} }
+
+function setPlayerCount(n){
+  if(state.playerCount===n) return;
+  // grow
+  while(state.players.length<n) state.players.push(makePlayer(state.players.length));
+  // shrink (keep existing data)
+  state.players=state.players.slice(0,n);
+  state.playerCount=n;
+  render();
+}
+
+function updateGrid(){
+  const n=state.playerCount;
+  const cols = n<=3 ? 'repeat(3,1fr)' : n===4 ? 'repeat(4,1fr)' : 'repeat(5,1fr)';
+  document.getElementById('players').style.gridTemplateColumns=cols;
+  document.querySelectorAll('.ps-btn').forEach(b=>{
+    b.classList.toggle('active', parseInt(b.textContent)===n);
+  });
+  document.getElementById('sub-label').innerHTML='Rivalry &nbsp;·&nbsp; Punkte-Tracker &nbsp;·&nbsp; '+n+' Spieler';
+}
+
+function updateVPPool(){
+  const n=state.playerCount;
+  const poolTotal=n*15; // Orb rules: 15 VP per player
+  // sum of all vp chips collected by all players
+  const used=state.players.reduce(function(sum,p){ return sum+(p.scores.vp||0); },0);
+  const remain=Math.max(0,poolTotal-used);
+  const pct=Math.max(0,Math.min(100,(remain/poolTotal)*100));
+
+  document.getElementById('vpp-sub').textContent=poolTotal+' VP ('+n+' × 15)';
+  document.getElementById('vpp-remain').textContent=remain;
+
+  const bar=document.getElementById('vpp-bar');
+  const remEl=document.getElementById('vpp-remain');
+  bar.style.width=pct+'%';
+
+  // colour coding
+  const danger=pct<=20, warn=pct<=40&&!danger;
+  bar.className='vpp-bar'+(danger?' danger':warn?' warn':'');
+  remEl.className='vpp-remain'+(danger?' danger':warn?' warn':'');
+
+  // tile leader bar
+  const tileCounts=state.players.map(function(p){ return {name:p.name,color:p.color,tc:tileTotal(p)}; });
+  const maxTiles=Math.max(...tileCounts.map(function(x){ return x.tc; }));
+  const leaders=tileCounts.filter(function(x){ return x.tc===maxTiles; });
+  const tilePct=Math.min(100,(maxTiles/15)*100);
+  const tileBar=document.getElementById('vpp-tile-bar');
+  const tileCount=document.getElementById('vpp-tile-count');
+  const tileLeaderName=document.getElementById('vpp-tile-leader-name');
+  tileBar.style.width=tilePct+'%';
+  const tileDanger=maxTiles>=13, tileWarn=maxTiles>=10&&!tileDanger;
+  tileBar.className='vpp-tile-bar'+(tileDanger?' danger':tileWarn?' warn':'');
+  tileCount.textContent=maxTiles>0?maxTiles:'—';
+  tileCount.className='vpp-remain'+(tileDanger?' danger':tileWarn?' warn':'');
+  if(maxTiles===0){
+    tileLeaderName.textContent='—';
+    tileLeaderName.style.color='';
+  } else {
+    tileLeaderName.textContent=leaders.map(function(x){ return x.name; }).join(', ');
+    tileLeaderName.style.color=leaders.length===1?leaders[0].color:'#fff';
+  }
+  if(remain===0&&used>0){
+    document.getElementById('wt').textContent='VP-Chip-Pool ist aufgebraucht!';
+    document.getElementById('ws').textContent='Runde zu Ende spielen, dann wird gewertet.';
+    document.getElementById('wb').classList.add('show');
+  }
+}
+
+function ctr(pi, key, val){
+  return '<div class="ctr">'
+    +'<button class="btn" onclick="ch('+pi+',\''+key+'\',-1)">−</button>'
+    +'<span class="val">'+val+'</span>'
+    +'<button class="btn" onclick="ch('+pi+',\''+key+'\',1)">+</button>'
+    +'</div>';
+}
+
+function render(){
+  save();
+  updateGrid();
+  updateVPPool();
+  const tots=state.players.map(total);
+  const maxT=Math.max(...tots);
+  const el=document.getElementById('players');
+  el.innerHTML='';
+
+  state.players.forEach(function(p,pi){
+    const t=tots[pi];
+    const leading=t===maxT&&t>0;
+    const s=p.scores;
+    const wc=s.worldCount||0, dc=s.devCount||0, tc=wc+dc;
+    const acc=p.color;
+    const orb2=s.orb2||0, orb4=s.orb4||0;
+
+    const segs=Array.from({length:15},function(_,i){
+      if(i>=tc) return '<div class="bar-seg"></div>';
+      if(tc===15&&i===14) return '<div class="bar-seg max"></div>';
+      return '<div class="bar-seg '+(i<wc?'w':'d')+'"></div>';
+    }).join('');
+
+    const card=document.createElement('div');
+    card.className='card'+(leading?' leading':'');
+    card.style.setProperty('--accent',acc);
+    card.innerHTML=
+      '<div class="lead-badge">FÜHRT</div>'
+      +'<div class="card-top">'
+        +'<div class="color-swatch"><input type="color" value="'+acc+'" oninput="setColor('+pi+',this.value)" onchange="setColor('+pi+',this.value)"></div>'
+        +'<input class="player-name" value="'+esc(p.name)+'" onchange="state.players['+pi+'].name=this.value;render();" placeholder="Name">'
+      +'</div>'
+      +'<div class="total-vp"><div class="number">'+t+'</div><div class="label">Gesamt-VP</div></div>'
+      +'<div class="div"></div>'
+
+      // tile bar
+      +'<div class="total-bar-row">'
+        +'<div class="total-bar-label">'
+          +'<span class="total-bar-txt">🪐 Tiles <span style="font-size:.56rem;color:#2a4060">(🔵 Siedl. / Akzent Entw.)</span></span>'
+          +'<span class="total-bar-count">'+tc+'/15</span>'
+        +'</div>'
+        +'<div class="bar-track">'+segs+'</div>'
+      +'</div>'
+      +'<div class="div"></div>'
+
+      // worlds
+      +'<div class="sec-head">🌍 Siedlungen</div>'
+      +'<div class="tile-section">'
+        +'<div class="trow"><span class="trow-label">Anzahl</span>'+ctr(pi,'worldCount',wc)+'</div>'
+        +'<div class="trow"><span class="trow-label">VP gesamt</span>'+ctr(pi,'worldVP',s.worldVP||0)+'</div>'
+        +'<div class="trow"><span class="trow-label">Bonus-VP</span>'+ctr(pi,'worldBonus',s.worldBonus||0)+'</div>'
+      +'</div>'
+      +'<div class="div"></div>'
+
+      // devs
+      +'<div class="sec-head">⚙️ Entwicklungen</div>'
+      +'<div class="tile-section">'
+        +'<div class="trow"><span class="trow-label">Anzahl</span>'+ctr(pi,'devCount',dc)+'</div>'
+        +'<div class="trow"><span class="trow-label">VP gesamt</span>'+ctr(pi,'devVP',s.devVP||0)+'</div>'
+        +'<div class="trow"><span class="trow-label">Bonus-VP</span>'+ctr(pi,'devBonus',s.devBonus||0)+'</div>'
+      +'</div>'
+      +'<div class="div"></div>'
+
+      // misc
+      +'<div class="sec-head">📊 Sonstiges</div>'
+      +'<div class="srow"><span class="slabel">⭐ VP-Chips</span>'+ctr(pi,'vp',s.vp||0)+'</div>'
+      +'<div class="srow"><span class="slabel">🎯 Ziele (Ambition)</span>'+ctr(pi,'goals',s.goals||0)+'</div>'
+      +'<div class="div"></div>'
+
+      // orb
+      +'<div class="sec-head">🔮 Kugelschiff</div>'
+      +'<div class="srow"><span class="slabel">🔵 2-Punkt-Flächen'+(orb2>0?'<span class="vp-note">= '+orb2+' VP</span>':'')+'</span>'+ctr(pi,'orb2',orb2)+'</div>'
+      +'<div class="srow"><span class="slabel">🟡 4-Punkt-Flächen'+(orb4>0?'<span class="vp-note">= '+(orb4*2)+' VP</span>':'')+'</span>'+ctr(pi,'orb4',orb4)+'</div>'
+      +'<div class="div"></div>'
+
+      +'<button class="import-btn" onclick="openImport('+pi+')">📋 JSON importieren</button>';
+
+    el.appendChild(card);
+  });
+}
+
+function ch(pi,key,delta){
+  const p=state.players[pi];
+  const nv=Math.max(0,(p.scores[key]||0)+delta);
+  if((key==='worldCount'||key==='devCount')&&tileTotal(p)-(p.scores[key]||0)+nv>15) return;
+  p.scores[key]=nv;
+  if((key==='worldCount'||key==='devCount')&&tileTotal(p)===15) showEnd(pi);
+  render();
+}
+function setColor(pi,c){ state.players[pi].color=c; render(); }
+function showEnd(pi){
+  const p=state.players[pi];
+  document.getElementById('wt').textContent=p.name+' hat 15 Tiles!';
+  document.getElementById('ws').textContent='Aktuell: '+total(p)+' VP — Runde zu Ende spielen!';
+  document.getElementById('wb').classList.add('show');
+}
+document.getElementById('wbc').onclick=function(){ document.getElementById('wb').classList.remove('show'); };
+function resetGame(){
+  if(!confirm('Spiel wirklich zurücksetzen?')) return;
+  state.players.forEach(function(p){ p.scores=empty(); });
+  render();
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ── import ────────────────────────────────────────────────
+let importTarget=-1;
+const IMPORT_KEYS=['worldCount','worldVP','worldBonus','devCount','devVP','devBonus','vp','goals','orb2','orb4'];
+function openImport(pi){
+  importTarget=pi;
+  document.getElementById('importTA').value='';
+  document.getElementById('importErr').textContent='';
+  document.getElementById('importModal').classList.add('open');
+  setTimeout(()=>document.getElementById('importTA').focus(),50);
+}
+function closeImport(){
+  document.getElementById('importModal').classList.remove('open');
+  importTarget=-1;
+}
+function doImport(){
+  const raw=document.getElementById('importTA').value.trim();
+  const errEl=document.getElementById('importErr');
+  errEl.textContent='';
+  let data;
+  try{ data=JSON.parse(raw); }
+  catch(e){ errEl.textContent='Ungültiges JSON: '+e.message; return; }
+  if(typeof data!=='object'||Array.isArray(data)){ errEl.textContent='Erwartet ein JSON-Objekt { ... }'; return; }
+  const p=state.players[importTarget];
+  IMPORT_KEYS.forEach(k=>{
+    if(data[k]!==undefined){
+      const v=parseInt(data[k],10);
+      if(!isNaN(v)&&v>=0) p.scores[k]=v;
+    }
+  });
+  const tc=tileTotal(p);
+  if(tc>15) p.scores.devCount=Math.max(0,(p.scores.devCount||0)-(tc-15));
+  if(typeof data.name==='string'&&data.name.trim()) p.name=data.name.trim();
+  if(tileTotal(p)===15) showEnd(importTarget);
+  closeImport();
+  render();
+}
+document.getElementById('importModal').addEventListener('click',function(e){ if(e.target===this) closeImport(); });
+
+// ── stars ─────────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<150;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*2+.4;
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100)+'%;left:'+(Math.random()*100)+'%;--d:'+(Math.random()*4+2).toFixed(1)+'s;--o:'+(Math.random()*.55+.1).toFixed(2)+';animation-delay:'+(Math.random()*6).toFixed(1)+'s';
+    c.appendChild(s);
+  }
+})();
+
+render();
+</script>
+</body>
+</html>

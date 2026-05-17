@@ -1,0 +1,13 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.3.3">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>b341c0dc-45b6-4bc0-b49d-cbd79414b20f</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RFTG.ApiService\RFTG.ApiService.csproj" />
+    <ProjectReference Include="..\RFTG.Web\RFTG.Web.csproj" />
+  </ItemGroup>
+
+</Project>

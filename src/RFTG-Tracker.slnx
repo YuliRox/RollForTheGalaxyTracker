@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="RFTG.ApiService/RFTG.ApiService.csproj" />
+  <Project Path="RFTG.AppHost/RFTG.AppHost.csproj" Id="5a2ab32d-e0e7-4378-a264-54190ad69f4b" />
+  <Project Path="RFTG.ServiceDefaults/RFTG.ServiceDefaults.csproj" />
+  <Project Path="RFTG.Tests/RFTG.Tests.csproj" />
+  <Project Path="RFTG.Web/RFTG.Web.csproj" />
+</Solution>
