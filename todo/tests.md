@@ -3,14 +3,13 @@
 ## Aufräumen
 - [ ] WeatherForecast-Integrationstest entfernen
 
-## API-Tests
-- [ ] GET `/game` gibt initialen Spielzustand zurück
-- [ ] PATCH `/game/players/{id}` aktualisiert Spielerstand korrekt
-- [ ] Tile-Limit-Validierung: worldCount + devCount > 15 wird abgelehnt
-- [ ] Minimalwert-Validierung: Wert < 0 wird abgelehnt
-- [ ] POST `/game/reset` setzt alle Stände auf 0, Namen/Farben bleiben erhalten
-- [ ] PUT `/game/playercount` mit gültigem Wert (3–5)
-- [ ] PUT `/game/playercount` mit ungültigem Wert wird abgelehnt
+## Unit-Tests (GameStateService)
+- [ ] VP-Berechnung für alle Felder korrekt
+- [ ] Tile-Limit-Validierung: worldCount + devCount > 15 wird verhindert
+- [ ] Minimalwert-Validierung: Wert < 0 wird verhindert
+- [ ] Reset setzt alle Stände auf 0, Namen/Farben bleiben erhalten
+- [ ] Spieleranzahl erhöhen: neue Spieler mit Standardwerten
+- [ ] Spieleranzahl verringern: Daten der entfernten Spieler bleiben erhalten
 
 ## UI-Tests (Playwright)
 - [ ] Playwright-Projekt einrichten
@@ -19,3 +18,4 @@
 - [ ] Spielende-Hinweis erscheint bei 15 Tiles
 - [ ] Spielende-Hinweis erscheint bei leerem VP-Pool
 - [ ] Reset löscht alle Stände, Namen bleiben erhalten
+- [ ] Änderung auf einem Client ist auf zweitem Client sichtbar (Echtzeit-Sync)

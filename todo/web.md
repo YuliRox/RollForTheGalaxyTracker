@@ -7,12 +7,18 @@
 
 ## Theme & Design
 - [ ] Orbitron + Exo 2 (Google Fonts) einbinden
-- [ ] CSS Custom Properties für Farbpalette anlegen (siehe Design Guide)
+- [ ] CSS Custom Properties für Farbpalette anlegen (siehe `doc/design-guide.md`)
 - [ ] Animierten Sternenhintergrund implementieren (F-15)
+
+## State-Service
+- [ ] `IGameStateService` mit `OnStateChanged`-Event definieren
+- [ ] `InMemoryGameStateService` als Singleton-Implementierung anlegen
+- [ ] In `Program.cs` registrieren
+- [ ] Basis-Datenmodell: `GameState`, `Player`, `PlayerScores`
 
 ## Komponenten
 
-### Spieler-Karte (F-02, F-03, F-04, F-05, F-06, F-07, F-08)
+### Spieler-Karte (F-02 – F-09)
 - [ ] Spieler-Karte Grundstruktur mit Akzentfarbe
 - [ ] Farb-Picker (F-02)
 - [ ] Editierbarer Spielername (F-02)
@@ -39,8 +45,6 @@
 ### Globale Aktionen (F-13)
 - [ ] Reset-Button mit Bestätigung (F-13)
 
-## State & API-Anbindung
-- [ ] GameApiClient anlegen (ersetzt WeatherApiClient)
-- [ ] Spielzustand beim Laden vom API abrufen
-- [ ] Alle Änderungen optimistisch im UI anwenden und ans API senden
-- [ ] Persistenz bei Seitenreload sicherstellen (F-14)
+## Echtzeit-Sync
+- [ ] Blazor-Komponenten abonnieren `OnStateChanged` und rufen `StateHasChanged()` auf
+- [ ] Sicherstellen, dass `InvokeAsync(StateHasChanged)` thread-safe aufgerufen wird
