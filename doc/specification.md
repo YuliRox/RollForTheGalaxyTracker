@@ -128,10 +128,8 @@ Der Hinweis informiert darüber, dass die aktuelle Runde zu Ende gespielt wird, 
 
 Eigene Seite unter `/display`, optimiert für ein dediziertes Display (z.B. zweiter Bildschirm, Tablet in der Tischmitte).
 
-- Zeigt pro Spieler: Name, Identifikationsfarbe, Gesamt-VP, Führungs-Markierung.
-- Zeigt den VP-Chip-Pool-Stand mit Warnstufe.
-- Zeigt den aktuellen Tile-Leader mit Warnstufe.
-- Spieler werden nach Gesamt-VP absteigend sortiert dargestellt.
+- Oben: VP-Chip-Pool-Stand und Tile-Leader nebeneinander.
+- Darunter: Spieler nach Gesamt-VP absteigend sortiert, mit Name, Identifikationsfarbe, Gesamt-VP und Führungs-Markierung.
 - Rein lesend — keine Eingabefelder, keine Counter, keine Bearbeitungsfunktionen.
 - Aktualisiert sich live über denselben Spielzustand wie die Hauptansicht.
 
