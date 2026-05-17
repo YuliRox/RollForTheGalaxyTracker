@@ -1,5 +1,5 @@
-using RFTG.Web;
 using RFTG.Web.Components;
+using RFTG.Web.State;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,12 +12,7 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddOutputCache();
 
-builder.Services.AddHttpClient<WeatherApiClient>(client =>
-    {
-        // This URL uses "https+http://" to indicate HTTPS is preferred over HTTP.
-        // Learn more about service discovery scheme resolution at https://aka.ms/dotnet/sdschemes.
-        client.BaseAddress = new("https+http://apiservice");
-    });
+builder.Services.AddSingleton<IGameStateService, InMemoryGameStateService>();
 
 var app = builder.Build();
 
