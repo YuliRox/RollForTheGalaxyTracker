@@ -66,7 +66,7 @@ Tile-Gesamt = Siedlungen-Anzahl + Entwicklungen-Anzahl  (max. 15)
 
 - Zeigt den kombinierten Tile-Fortschritt (Siedlungen + Entwicklungen) auf einer Skala von 0 bis 15.
 - Siedlungs- und Entwicklungs-Tiles sind durch zwei feste Farben unterschieden — unabhängig von der Spielerfarbe.
-- Tile-Gesamt kann 15 nicht überschreiten; Erhöhungen über das Limit werden verhindert.
+- Der Balken zeigt 15 als Zielmarke. Tiles können 15 überschreiten (Spieler starten einen Zug ggf. mit 14 und legen mehrere); überzählige Tiles werden am Ende des Balkens angezeigt.
 
 ### F-05 Siedlungen
 
@@ -90,7 +90,7 @@ Drei separate Zähler: **Anzahl**, **VP gesamt**, **Bonus-VP**.
 
 - Alle Felder haben Minus- und Plus-Steuerelemente.
 - Minimalwert ist 0; kein Unterschreiten möglich.
-- Tile-Anzahl-Felder sind zusätzlich durch das Tile-Limit (15 gesamt) nach oben begrenzt.
+- Tile-Anzahl-Felder haben keine obere Grenze.
 - Gesamt-VP und alle abhängigen Anzeigen aktualisieren sich sofort bei jeder Änderung.
 
 ### F-10 VP-Chip-Pool

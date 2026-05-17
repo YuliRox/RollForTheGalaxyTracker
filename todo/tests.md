@@ -9,7 +9,7 @@
 
 ## Unit-Tests (GameStateService)
 - [x] VP-Berechnung für alle Felder korrekt
-- [x] Tile-Limit-Validierung: worldCount + devCount > 15 wird verhindert
+- [ ] Tile-Cap-Test entfernen und durch Test ersetzen der bestätigt dass Tiles 15 überschreiten können
 - [x] Minimalwert-Validierung: Wert < 0 wird verhindert
 - [x] Reset setzt alle Stände auf 0, Namen/Farben bleiben erhalten
 - [x] Spieleranzahl erhöhen: neue Spieler mit Standardwerten
