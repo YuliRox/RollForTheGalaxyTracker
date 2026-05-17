@@ -5,16 +5,16 @@ namespace RFTG.Web.State;
 /// </summary>
 public class PlayerScores
 {
-    public int WorldCount    { get; set; }
-    public int WorldVp       { get; set; }
-    public int WorldBonusVp  { get; set; }
-    public int DevCount      { get; set; }
-    public int DevVp         { get; set; }
-    public int DevBonusVp    { get; set; }
-    public int VpChips       { get; set; }
-    public int Goals         { get; set; }
-    public int Settler2Pt    { get; set; }
-    public int Settler4Pt    { get; set; }
+    public int WorldCount { get; set; }
+    public int WorldVp { get; set; }
+    public int WorldBonusVp { get; set; }
+    public int DevCount { get; set; }
+    public int DevVp { get; set; }
+    public int DevBonusVp { get; set; }
+    public int VpChips { get; set; }
+    public int Goals { get; set; }
+    public int Settler2Pt { get; set; }
+    public int Settler4Pt { get; set; }
 
     /// <summary>
     /// Sum of all VP contributions for this player.
@@ -22,10 +22,10 @@ public class PlayerScores
     /// </summary>
     public int TotalVp =>
         WorldVp + WorldBonusVp +
-        DevVp   + DevBonusVp   +
-        VpChips + Goals        +
-        Settler2Pt * 1         +
-        Settler4Pt * 2;
+        DevVp + DevBonusVp +
+        VpChips + Goals +
+        (Settler2Pt * 1) +
+        (Settler4Pt * 2);
 
     /// <summary>
     /// Combined tile count (worlds + developments). Capped conceptually at 15.
@@ -36,10 +36,10 @@ public class PlayerScores
 
     public void Reset()
     {
-        WorldCount   = 0; WorldVp      = 0; WorldBonusVp = 0;
-        DevCount     = 0; DevVp        = 0; DevBonusVp   = 0;
-        VpChips      = 0; Goals        = 0;
-        Settler2Pt   = 0; Settler4Pt   = 0;
+        WorldCount = 0; WorldVp = 0; WorldBonusVp = 0;
+        DevCount = 0; DevVp = 0; DevBonusVp = 0;
+        VpChips = 0; Goals = 0;
+        Settler2Pt = 0; Settler4Pt = 0;
     }
 }
 
@@ -49,15 +49,15 @@ public class PlayerScores
 /// </summary>
 public class Player
 {
-    public int    Index  { get; init; }
-    public string Name   { get; set; }
-    public string Color  { get; set; }
+    public int Index { get; init; }
+    public string Name { get; set; }
+    public string Color { get; set; }
     public PlayerScores Scores { get; } = new();
 
     public Player(int index)
     {
         Index = index;
-        Name  = $"Spieler {index + 1}";
+        Name = $"Spieler {index + 1}";
         Color = DefaultColors[index % DefaultColors.Length];
     }
 
@@ -96,7 +96,7 @@ public class GameState
 
     // VP-Chip pool ----------------------------------------------------------------
 
-    public int VpChipPoolTotal     => PlayerCount * 15;
+    public int VpChipPoolTotal => PlayerCount * 15;
     public int VpChipPoolRemaining => VpChipPoolTotal - ActivePlayers.Sum(p => p.Scores.VpChips);
 
     // End-of-game triggers --------------------------------------------------------
