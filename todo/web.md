@@ -86,8 +86,8 @@
 
 ## State-Service Härtung
 
-- [ ] `GameState.PlayerCount` Setter auf `private set` (oder Init-only) ändern — Mutation soll ausschließlich über `IGameStateService.SetPlayerCount` laufen. Analog prüfen: `Player.Name`, `Player.Color`, ggf. weitere öffentlich beschreibbare Properties.
-- [ ] `InMemoryGameStateService.SetPlayerColor` schluckt ungültige Farben aktuell stumm (kein Event, kein Log). Stattdessen: entweder `ArgumentException` werfen oder einen `ILogger`-Warn-Eintrag schreiben, damit Aufrufer einen falschen Wert mitbekommen. Gleiches Pattern für andere stumme Reject-Pfade prüfen.
+- [x] `GameState.PlayerCount` Setter auf `private set` (oder Init-only) ändern — Mutation soll ausschließlich über `IGameStateService.SetPlayerCount` laufen. Analog prüfen: `Player.Name`, `Player.Color`, ggf. weitere öffentlich beschreibbare Properties.
+- [x] `InMemoryGameStateService.SetPlayerColor` schluckt ungültige Farben aktuell stumm (kein Event, kein Log). Stattdessen: entweder `ArgumentException` werfen oder einen `ILogger`-Warn-Eintrag schreiben, damit Aufrufer einen falschen Wert mitbekommen. Gleiches Pattern für andere stumme Reject-Pfade prüfen.
 
 ## AppHost
 

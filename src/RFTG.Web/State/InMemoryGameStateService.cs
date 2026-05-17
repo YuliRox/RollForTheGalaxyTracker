@@ -7,7 +7,7 @@ namespace RFTG.Web.State;
 /// All mutations are protected by a lock; <see cref="OnStateChanged"/> is
 /// fired outside the lock to avoid re-entrant deadlocks.
 /// </summary>
-public sealed class InMemoryGameStateService : IGameStateService
+public sealed partial class InMemoryGameStateService : IGameStateService
 {
     private readonly Lock _lock = new();
     private readonly ILogger<InMemoryGameStateService> _logger;
@@ -21,13 +21,27 @@ public sealed class InMemoryGameStateService : IGameStateService
 
     public event Action? OnStateChanged;
 
+    // ── LoggerMessage delegates (CA1848) ─────────────────────────────────────
+
+    [LoggerMessage(Level = LogLevel.Warning,
+        Message = "SetPlayerCount: count {Count} is out of range (2–5); ignoring")]
+    private partial void LogPlayerCountOutOfRange(int count);
+
+    [LoggerMessage(Level = LogLevel.Warning,
+        Message = "SetPlayerName: name is null or empty for player {Index}; ignoring")]
+    private partial void LogPlayerNameEmpty(int index);
+
+    [LoggerMessage(Level = LogLevel.Warning,
+        Message = "SetPlayerColor: color '{Color}' is not part of the palette")]
+    private partial void LogColorNotInPalette(string color);
+
     // ── Player count ─────────────────────────────────────────────────────────────
 
     public void SetPlayerCount(int count)
     {
         if (count < 2 || count > 5)
         {
-            _logger.LogWarning("SetPlayerCount: count {Count} is out of range (2–5); ignoring", count);
+            LogPlayerCountOutOfRange(count);
             return;
         }
         lock (_lock) { Current.SetPlayerCount(count); }
@@ -40,7 +54,7 @@ public sealed class InMemoryGameStateService : IGameStateService
     {
         if (string.IsNullOrEmpty(name))
         {
-            _logger.LogWarning("SetPlayerName: name is null or empty for player {Index}; ignoring", index);
+            LogPlayerNameEmpty(index);
             return;
         }
         lock (_lock) { PlayerAt(index).SetName(name); }
@@ -52,7 +66,7 @@ public sealed class InMemoryGameStateService : IGameStateService
         // Only accept colours from the fixed palette; log warning and ignore unknown values.
         if (!PlayerPalette.Colors.Contains(color))
         {
-            _logger.LogWarning("SetPlayerColor: color '{Color}' is not part of the palette", color);
+            LogColorNotInPalette(color);
             return;
         }
 
@@ -71,9 +85,7 @@ public sealed class InMemoryGameStateService : IGameStateService
 
             string previousColor = target.Color;
             target.SetColor(color);
-
-            if (otherHolder is not null)
-                otherHolder.SetColor(previousColor);
+            otherHolder?.SetColor(previousColor);
 
             changed = true;
         }
