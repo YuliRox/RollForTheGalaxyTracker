@@ -7,7 +7,7 @@
     <div class="vpp-number @ColorClass" data-testid="vp-pool-remaining">@Remaining</div>
     <div class="vpp-sublabel">von @Total VP-Chips</div>
     <div class="vpp-bar-track">
-        <div class="vpp-bar-fill @ColorClass" style="width: @BarWidthPercent%"></div>
+        <div class="vpp-bar-fill @ColorClass" style="width: @(BarWidthPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
     </div>
 </div>
 

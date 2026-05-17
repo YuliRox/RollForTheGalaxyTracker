@@ -13,7 +13,7 @@
     {
         <div class="tlp-number @ColorClass">@LeaderNames – @LeaderTiles Tiles</div>
         <div class="tlp-bar-track">
-            <div class="tlp-bar-fill @ColorClass" style="width: @BarWidthPercent%"></div>
+            <div class="tlp-bar-fill @ColorClass" style="width: @(BarWidthPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
         </div>
     }
 </div>
