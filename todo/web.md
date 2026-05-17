@@ -67,6 +67,7 @@
 - [x] Aktualisiert sich live über denselben `IGameStateService` wie die Hauptansicht
 - [ ] Layout für vertikalen Screen optimieren (Portrait-Orientierung, einspaltig, große Schrift)
 - [ ] Link zur `/display`-Seite in der Hauptnavigation ergänzen
+- [ ] Spieler nach Gesamt-VP absteigend sortieren
 
 ## Bugfixes
 
