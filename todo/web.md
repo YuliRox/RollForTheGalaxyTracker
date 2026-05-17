@@ -74,7 +74,7 @@
 ## Bugfixes
 
 ### Kontrast
-- [ ] Überschriften-Kontrast erhöhen — auf dunklem Hintergrund zu wenig lesbar (hellere Farbe oder stärkere Gewichtung)
+- [x] Überschriften-Kontrast erhöhen — auf dunklem Hintergrund zu wenig lesbar (hellere Farbe oder stärkere Gewichtung)
 
 ### Tile-Progressbar
 - [ ] Zweifarbige Darstellung: Siedlungs-Segmente in einer festen Farbe, Entwicklungs-Segmente in einer anderen festen Farbe — unabhängig von der Spielerfarbe (analog Design Guide: Siedlungen `#38bdf8`, Entwicklungen Akzent-unabhängig)
