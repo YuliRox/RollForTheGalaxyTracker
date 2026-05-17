@@ -3,7 +3,7 @@ namespace RFTG.Web.State;
 /// <summary>
 /// All mutable score fields for a single player.
 /// </summary>
-public class PlayerScores
+public sealed class PlayerScores
 {
     public int WorldCount { get; set; }
     public int WorldVp { get; set; }
@@ -28,7 +28,8 @@ public class PlayerScores
         (Settler4Pt * 2);
 
     /// <summary>
-    /// Combined tile count (worlds + developments). Capped conceptually at 15.
+    /// Combined tile count (worlds + developments). Reaching 15 triggers end-of-game
+    /// but there is no hard cap — tiles can exceed 15.
     /// </summary>
     public int TileTotal => WorldCount + DevCount;
 
@@ -47,7 +48,7 @@ public class PlayerScores
 /// A single participant in the game. Up to 5 players are always kept in memory;
 /// only <see cref="GameState.ActivePlayers"/> are visible.
 /// </summary>
-public class Player
+public sealed class Player
 {
     public int Index { get; init; }
     public string Name { get; set; }
@@ -72,13 +73,13 @@ public class Player
 /// Top-level game state. Holds all 5 player slots; only the first
 /// <see cref="PlayerCount"/> are exposed as <see cref="ActivePlayers"/>.
 /// </summary>
-public class GameState
+public sealed class GameState
 {
     private readonly List<Player> _allPlayers;
 
     public GameState()
     {
-        _allPlayers = Enumerable.Range(0, 5).Select(i => new Player(i)).ToList();
+        _allPlayers = [.. Enumerable.Range(0, 5).Select(i => new Player(i))];
         PlayerCount = 2;
     }
 

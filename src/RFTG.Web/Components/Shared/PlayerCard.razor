@@ -67,7 +67,6 @@
             <Counter Value="@scores.WorldCount"
                      OnDecrement="@(() => Adjust(ScoreField.WorldCount, -1))"
                      OnIncrement="@(() => Adjust(ScoreField.WorldCount, +1))"
-                     CanIncrement="@(scores.TileTotal < 15)"
                      TestId="@($"worldcount-{PlayerIndex}")" />
         </div>
         <div class="trow">
@@ -95,7 +94,6 @@
             <Counter Value="@scores.DevCount"
                      OnDecrement="@(() => Adjust(ScoreField.DevCount, -1))"
                      OnIncrement="@(() => Adjust(ScoreField.DevCount, +1))"
-                     CanIncrement="@(scores.TileTotal < 15)"
                      TestId="@($"devcount-{PlayerIndex}")" />
         </div>
         <div class="trow">

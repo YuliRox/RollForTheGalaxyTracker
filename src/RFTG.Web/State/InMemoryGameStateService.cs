@@ -7,10 +7,9 @@ namespace RFTG.Web.State;
 /// </summary>
 public sealed class InMemoryGameStateService : IGameStateService
 {
-    private readonly object _lock = new();
-    private readonly GameState _state = new();
+    private readonly Lock _lock = new();
 
-    public GameState Current => _state;
+    public GameState Current { get; } = new();
 
     public event Action? OnStateChanged;
 
@@ -19,7 +18,7 @@ public sealed class InMemoryGameStateService : IGameStateService
     public void SetPlayerCount(int count)
     {
         count = Math.Clamp(count, 2, 5);
-        lock (_lock) { _state.PlayerCount = count; }
+        lock (_lock) { Current.PlayerCount = count; }
         NotifyChanged();
     }
 
@@ -56,9 +55,9 @@ public sealed class InMemoryGameStateService : IGameStateService
     {
         lock (_lock)
         {
-            foreach (var player in _state.AllPlayers)
+            foreach (var player in Current.AllPlayers)
                 player.Scores.Reset();
-            _state.EndOfGameDismissed = false;
+            Current.EndOfGameDismissed = false;
         }
         NotifyChanged();
     }
@@ -67,7 +66,7 @@ public sealed class InMemoryGameStateService : IGameStateService
 
     public void DismissEndOfGame()
     {
-        lock (_lock) { _state.EndOfGameDismissed = true; }
+        lock (_lock) { Current.EndOfGameDismissed = true; }
         NotifyChanged();
     }
 
@@ -76,9 +75,10 @@ public sealed class InMemoryGameStateService : IGameStateService
     private Player PlayerAt(int index)
     {
         // AllPlayers always has 5 entries.
-        if (index < 0 || index >= _state.AllPlayers.Count)
-            throw new ArgumentOutOfRangeException(nameof(index));
-        return _state.AllPlayers[index];
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, Current.AllPlayers.Count, nameof(index));
+        ArgumentOutOfRangeException.ThrowIfLessThan(index, 0, nameof(index));
+
+        return Current.AllPlayers[index];
     }
 
     /// <summary>
@@ -89,15 +89,7 @@ public sealed class InMemoryGameStateService : IGameStateService
     {
         // Compute candidate value
         int current = GetField(scores, field);
-        int next    = Math.Max(0, current + delta);  // floor 0
-
-        // Tile-count fields: combined tile total must not exceed 15
-        if (field is ScoreField.WorldCount or ScoreField.DevCount)
-        {
-            int otherTiles = field == ScoreField.WorldCount ? scores.DevCount : scores.WorldCount;
-            if (next + otherTiles > 15)
-                next = 15 - otherTiles;   // clamp, don't refuse outright
-        }
+        int next = Math.Max(0, current + delta);  // floor 0
 
         if (next == current) return false;
 
@@ -107,33 +99,33 @@ public sealed class InMemoryGameStateService : IGameStateService
 
     private static int GetField(PlayerScores s, ScoreField f) => f switch
     {
-        ScoreField.WorldCount   => s.WorldCount,
-        ScoreField.WorldVp      => s.WorldVp,
+        ScoreField.WorldCount => s.WorldCount,
+        ScoreField.WorldVp => s.WorldVp,
         ScoreField.WorldBonusVp => s.WorldBonusVp,
-        ScoreField.DevCount     => s.DevCount,
-        ScoreField.DevVp        => s.DevVp,
-        ScoreField.DevBonusVp   => s.DevBonusVp,
-        ScoreField.VpChips      => s.VpChips,
-        ScoreField.Goals        => s.Goals,
-        ScoreField.Settler2Pt   => s.Settler2Pt,
-        ScoreField.Settler4Pt   => s.Settler4Pt,
-        _                       => throw new ArgumentOutOfRangeException(nameof(f))
+        ScoreField.DevCount => s.DevCount,
+        ScoreField.DevVp => s.DevVp,
+        ScoreField.DevBonusVp => s.DevBonusVp,
+        ScoreField.VpChips => s.VpChips,
+        ScoreField.Goals => s.Goals,
+        ScoreField.Settler2Pt => s.Settler2Pt,
+        ScoreField.Settler4Pt => s.Settler4Pt,
+        _ => throw new ArgumentOutOfRangeException(nameof(f))
     };
 
     private static void SetField(PlayerScores s, ScoreField f, int value)
     {
         switch (f)
         {
-            case ScoreField.WorldCount:   s.WorldCount   = value; break;
-            case ScoreField.WorldVp:      s.WorldVp      = value; break;
+            case ScoreField.WorldCount: s.WorldCount = value; break;
+            case ScoreField.WorldVp: s.WorldVp = value; break;
             case ScoreField.WorldBonusVp: s.WorldBonusVp = value; break;
-            case ScoreField.DevCount:     s.DevCount     = value; break;
-            case ScoreField.DevVp:        s.DevVp        = value; break;
-            case ScoreField.DevBonusVp:   s.DevBonusVp   = value; break;
-            case ScoreField.VpChips:      s.VpChips      = value; break;
-            case ScoreField.Goals:        s.Goals        = value; break;
-            case ScoreField.Settler2Pt:   s.Settler2Pt   = value; break;
-            case ScoreField.Settler4Pt:   s.Settler4Pt   = value; break;
+            case ScoreField.DevCount: s.DevCount = value; break;
+            case ScoreField.DevVp: s.DevVp = value; break;
+            case ScoreField.DevBonusVp: s.DevBonusVp = value; break;
+            case ScoreField.VpChips: s.VpChips = value; break;
+            case ScoreField.Goals: s.Goals = value; break;
+            case ScoreField.Settler2Pt: s.Settler2Pt = value; break;
+            case ScoreField.Settler4Pt: s.Settler4Pt = value; break;
             default: throw new ArgumentOutOfRangeException(nameof(f));
         }
     }

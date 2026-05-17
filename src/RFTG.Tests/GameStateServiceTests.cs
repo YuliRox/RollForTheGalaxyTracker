@@ -28,27 +28,30 @@ public class GameStateServiceTests
     // ── 2. Tile limit ─────────────────────────────────────────────────────────
 
     [Fact]
-    public void TileLimit_PreventsExceeding15_AcrossWorldAndDev()
+    public void Tiles_CanExceed15_NoHardCap()
     {
         var svc = new InMemoryGameStateService();
         svc.SetPlayerCount(2);
 
-        // Set WorldCount to 10 and DevCount to 5 → total == 15
+        // Reach exactly 15 — end-of-game should trigger
         for (int i = 0; i < 10; i++) svc.AdjustScore(0, ScoreField.WorldCount, 1);
         for (int i = 0; i < 5;  i++) svc.AdjustScore(0, ScoreField.DevCount,   1);
 
         var scores = svc.Current.ActivePlayers[0].Scores;
         Assert.Equal(15, scores.TileTotal);
+        Assert.True(svc.Current.EndOfGameTriggered);
 
-        // Try to add one more world — should be a no-op (clamped)
+        // Continue adding tiles past 15 — no cap, state accepts it
         svc.AdjustScore(0, ScoreField.WorldCount, 1);
-        Assert.Equal(10, scores.WorldCount);
-        Assert.Equal(15, scores.TileTotal);
+        Assert.Equal(11, scores.WorldCount);
+        Assert.Equal(16, scores.TileTotal);
 
-        // Try to add one more dev — should be a no-op (clamped)
         svc.AdjustScore(0, ScoreField.DevCount, 1);
-        Assert.Equal(5,  scores.DevCount);
-        Assert.Equal(15, scores.TileTotal);
+        Assert.Equal(6,  scores.DevCount);
+        Assert.Equal(17, scores.TileTotal);
+
+        // EndOfGameTriggered remains true
+        Assert.True(svc.Current.EndOfGameTriggered);
     }
 
     // ── 3. Minimum clamp ─────────────────────────────────────────────────────

@@ -31,7 +31,7 @@
 - [x] VP-Chips & Ziele-Sektion (F-07)
 - [x] Kugelschiff-Sektion mit Live-VP-Hinweis (F-08)
 - [x] Counter-Komponente (−/Wert/+, Min 0) (F-09)
-- [ ] Tile-Cap von 15 aus Counter entfernen — kein hartes Limit, Tiles können 15 überschreiten
+- [x] Tile-Cap von 15 aus Counter entfernen — kein hartes Limit, Tiles können 15 überschreiten
 
 ### Übersichts-Panel (F-10, F-11)
 - [x] VP-Chip-Pool-Anzeige mit Warnstufen (F-10)
