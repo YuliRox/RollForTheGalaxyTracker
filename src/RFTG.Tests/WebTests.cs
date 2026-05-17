@@ -1,3 +1,4 @@
+using AwesomeAssertions;
 using Microsoft.Extensions.Logging;
 
 namespace RFTG.Tests;
@@ -35,6 +36,6 @@ public class WebTests
         var response = await httpClient.GetAsync("/", cancellationToken);
 
         // Assert
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 }

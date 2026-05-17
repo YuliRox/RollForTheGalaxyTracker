@@ -4,8 +4,8 @@
 - [x] WeatherForecast-Integrationstest entfernen
 
 ## Testinfrastruktur
-- [ ] AwesomeAssertions NuGet-Paket hinzufügen
-- [ ] Alle bestehenden Tests auf AwesomeAssertions + AAA-Pattern umschreiben
+- [x] AwesomeAssertions NuGet-Paket hinzufügen
+- [x] Alle bestehenden Tests auf AwesomeAssertions + AAA-Pattern umschreiben
 
 ## Unit-Tests (GameStateService)
 - [x] VP-Berechnung für alle Felder korrekt
