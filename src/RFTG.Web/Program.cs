@@ -19,13 +19,17 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
 
-if (!app.Environment.IsDevelopment())
-{
-    app.UseHttpsRedirection();
+    // This is a LAN application served over plain HTTP, so HTTPS redirection and
+    // HSTS are off by default (they would only force browsers toward a non-existent
+    // HTTPS endpoint). Set EnableHttpsRedirection=true to opt back in for an
+    // HTTPS-fronted deployment.
+    if (app.Configuration.GetValue<bool>("EnableHttpsRedirection"))
+    {
+        // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+        app.UseHsts();
+        app.UseHttpsRedirection();
+    }
 }
 
 app.UseAntiforgery();

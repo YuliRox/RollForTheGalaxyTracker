@@ -1,5 +1,10 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
+// Docker Compose environment: in publish mode this builds a container image per project resource
+// (via the .NET SDK's built-in container support) and emits a docker-compose.yaml. It is inert in
+// run mode, where projects run as normal processes.
+builder.AddDockerComposeEnvironment("rftg");
+
 // apiservice is kept in the topology for future API-persistence integration (see doc/architecture.md)
 var apiService = builder.AddProject<Projects.RFTG_ApiService>("apiservice")
     .WithHttpHealthCheck("/health")
@@ -20,9 +25,14 @@ if (builder.ExecutionContext.IsRunMode)
        .WithEndpoint("lan-https", e => e.TargetHost = "0.0.0.0");
 }
 
-builder.AddJavaScriptApp("playwright", "../../tests/playwright", "test")
-    .WithReference(web)
-    .WaitFor(web)
-    .WithExplicitStart();
+// playwright is an E2E test runner, not a deployable service — register it only in run mode so the
+// Docker Compose environment doesn't try to containerize it.
+if (builder.ExecutionContext.IsRunMode)
+{
+    builder.AddJavaScriptApp("playwright", "../../tests/playwright", "test")
+        .WithReference(web)
+        .WaitFor(web)
+        .WithExplicitStart();
+}
 
 builder.Build().Run();
